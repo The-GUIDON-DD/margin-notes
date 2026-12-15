@@ -4,7 +4,7 @@ export interface Category {
 }
 
 export interface CategoryGroup {
-  /** URL segment: /gallery/:group/:slug */
+  /** URL segment: /navigation/:group/:slug */
   group: "doodle" | "subject";
   heading: string;
   items: Category[];

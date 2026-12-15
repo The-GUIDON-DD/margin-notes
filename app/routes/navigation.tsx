@@ -11,7 +11,7 @@ export function meta() {
   ];
 }
 
-export default function Gallery() {
+export default function Navigation() {
   let index = 0;
 
   return (
@@ -35,7 +35,7 @@ export default function Gallery() {
                 {row.map((item) => (
                   <CategoryBubble
                     key={item.slug}
-                    to={`/gallery/${group.group}/${item.slug}`}
+                    to={`/navigation/${group.group}/${item.slug}`}
                     label={item.label}
                     index={index++}
                   />

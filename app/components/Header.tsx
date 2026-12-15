@@ -37,7 +37,7 @@ export function Header() {
     <header className="grid grid-cols-2 items-center gap-x-4 gap-y-4 px-4 pt-6 pb-4 sm:px-8 md:grid-cols-[1fr_auto_1fr] md:items-start md:px-12 md:pt-8">
       <nav className="justify-self-start md:pt-2">
         <Link
-          to="/gallery"
+          to="/navigation"
           className="font-hand text-2xl leading-none uppercase transition-opacity hover:opacity-60 md:text-3xl"
         >
           Explore
@@ -57,25 +57,6 @@ export function Header() {
           </h1>
         )}
       </div>
-
-      <Link
-        to="/contribute"
-        className="group relative justify-self-end font-hand text-xl leading-none uppercase md:col-start-3 md:text-2xl"
-      >
-        <span className="relative flex items-center gap-2 px-4 pt-2 pb-1.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:-rotate-2 md:px-5">
-          <img
-            src="/landing/cta-outline.svg"
-            alt=""
-            className="absolute inset-0 h-full w-full max-w-none"
-          />
-          <span className="relative">Contribute</span>
-          <img
-            src="/landing/cta-arrow.svg"
-            alt=""
-            className="relative h-3 w-3 transition-transform duration-200 group-hover:translate-x-1"
-          />
-        </span>
-      </Link>
     </header>
   );
 }
