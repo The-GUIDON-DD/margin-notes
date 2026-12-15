@@ -42,8 +42,14 @@
   --color-ink: #272626; /* Neutrals/Black */
 }
 
+:root {
+  --grid-line-color: rgba(189, 193, 205, 0.35);
+}
+
 html,
 body {
+  min-height: 100%;
+  overscroll-behavior-y: none;
   @apply bg-paper text-ink;
   color-scheme: light;
 }
