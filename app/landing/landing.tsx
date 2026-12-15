@@ -230,7 +230,7 @@ function Collage() {
           ))}
 
           <a
-            href="/gallery"
+            href="/navigation"
             data-step
             className="cta absolute block text-black"
             style={{
