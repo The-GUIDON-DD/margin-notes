@@ -12,7 +12,7 @@ export function GalleryPage({ page }: { page: GalleryPageData }) {
   return (
     <main className="gallery-page bg-paper text-ink">
       <header className="gallery-page__header">
-        <Link to="/gallery" className="gallery-page__explore font-hand">
+        <Link to="/navigation" className="gallery-page__explore font-hand">
           EXPLORE
         </Link>
         <h1 className="gallery-page__title">
