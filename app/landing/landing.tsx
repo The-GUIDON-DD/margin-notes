@@ -12,7 +12,7 @@ import {
 const u = (n: number) => `calc(var(--u) * ${n})`;
 
 /** Delay between prototype "variants" while the collage draws itself in. */
-const STEP_MS = 380;
+const STEP_MS = 180;
 const FIRST_STEP = 2;
 
 /** Inertial smooth scrolling (wheel + in-page anchors like "Scroll"). */
@@ -175,7 +175,7 @@ function useReveal() {
           io.disconnect();
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.08 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -308,12 +308,12 @@ function GridPaper() {
               height: u(1188),
               backgroundImage:
                 "linear-gradient(to bottom, rgba(189,193,205,0) 0%, rgba(189,193,205,0.4) 50.402%)",
-              maskImage: "url(/landing/grid.png)",
+              maskImage: "url(/landing/grid.webp)",
               maskMode: "alpha",
               maskRepeat: "no-repeat",
               maskSize,
               maskPosition,
-              WebkitMaskImage: "url(/landing/grid.png)",
+              WebkitMaskImage: "url(/landing/grid.webp)",
               WebkitMaskRepeat: "no-repeat",
               WebkitMaskSize: maskSize,
               WebkitMaskPosition: maskPosition,
@@ -339,7 +339,6 @@ function DoodleImage({ doodle: d, tilt }: { doodle: Doodle; tilt: number }) {
       <img
         src={d.src}
         alt={d.label}
-        loading="lazy"
         decoding="async"
         className="absolute max-w-none"
         style={{
@@ -354,7 +353,6 @@ function DoodleImage({ doodle: d, tilt }: { doodle: Doodle; tilt: number }) {
     <img
       src={d.src}
       alt={d.label}
-      loading="lazy"
       decoding="async"
       className="absolute inset-0 size-full max-w-none object-cover"
     />

@@ -35,14 +35,14 @@ export type Doodle = {
   opacity?: number;
 };
 
-const SPRITES = "/landing/doodle-sprites.png";
-const ROSE_EYE = "/landing/rose-eye.png";
+const SPRITES = "/landing/doodle-sprites.webp";
+const ROSE_EYE = "/landing/rose-eye.webp";
 
 export const doodles: Doodle[] = [
   {
     id: "duhalation",
     label: "Sketch of a tree spirit and the word Duhalation",
-    src: "/landing/duhalation.png",
+    src: "/landing/duhalation.webp",
     step: 4,
     x: 1077,
     y: 0,
@@ -53,7 +53,7 @@ export const doodles: Doodle[] = [
   {
     id: "biochem",
     label: "Pencil dragon above biochemistry notes",
-    src: "/landing/biochem-dragon.png",
+    src: "/landing/biochem-dragon.webp",
     step: 5,
     x: -174,
     y: 523,
@@ -64,7 +64,7 @@ export const doodles: Doodle[] = [
   {
     id: "figures",
     label: "Line drawings of cartoon figures",
-    src: "/landing/figures.png",
+    src: "/landing/figures.webp",
     step: 7,
     x: 471,
     y: 672,
@@ -75,7 +75,7 @@ export const doodles: Doodle[] = [
   {
     id: "monty",
     label: "Sketch captioned have some Monty-vation",
-    src: "/landing/monty.png",
+    src: "/landing/monty.webp",
     step: 2,
     x: 127,
     y: 194,
@@ -109,7 +109,7 @@ export const doodles: Doodle[] = [
   {
     id: "theo",
     label: "Theology notes on individualism",
-    src: "/landing/theo-individualism.png",
+    src: "/landing/theo-individualism.webp",
     step: 3,
     x: 497,
     y: 94,
@@ -120,7 +120,7 @@ export const doodles: Doodle[] = [
   {
     id: "heart",
     label: "",
-    src: "/landing/heart.png",
+    src: "/landing/heart.webp",
     step: 9,
     x: 15,
     y: 314,
@@ -131,7 +131,7 @@ export const doodles: Doodle[] = [
   {
     id: "heart-small",
     label: "",
-    src: "/landing/heart.png",
+    src: "/landing/heart.webp",
     step: 9,
     x: 88.99,
     y: 405,
@@ -179,7 +179,7 @@ export const doodles: Doodle[] = [
   {
     id: "flower",
     label: "",
-    src: "/landing/flower.png",
+    src: "/landing/flower.webp",
     step: 9,
     x: 411,
     y: 847,
@@ -192,7 +192,7 @@ export const doodles: Doodle[] = [
   {
     id: "sparks",
     label: "",
-    src: "/landing/sparks.png",
+    src: "/landing/sparks.webp",
     step: 9,
     x: 857,
     y: 257,

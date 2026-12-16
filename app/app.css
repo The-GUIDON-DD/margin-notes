@@ -322,7 +322,7 @@ body {
   z-index: -1;
   background: rgb(189 193 205 / 0.4);
   mask-image:
-    url("/landing/grid.png"),
+    url("/landing/grid.webp"),
     linear-gradient(to bottom, rgb(0 0 0 / 0.45), #000 calc(332 * var(--g)));
   mask-size:
     calc(1067.09 * var(--g)) calc(849.97 * var(--g)),
@@ -330,7 +330,7 @@ body {
   mask-repeat: repeat, no-repeat;
   mask-composite: intersect;
   -webkit-mask-image:
-    url("/landing/grid.png"),
+    url("/landing/grid.webp"),
     linear-gradient(to bottom, rgb(0 0 0 / 0.45), #000 calc(332 * var(--g)));
   -webkit-mask-size:
     calc(1067.09 * var(--g)) calc(849.97 * var(--g)),
