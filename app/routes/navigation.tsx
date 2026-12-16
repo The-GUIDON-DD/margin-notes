@@ -36,7 +36,7 @@ export default function Navigation() {
                   {row.map((item) => (
                     <CategoryBubble
                       key={item.slug}
-                      to={`/navigation/${group.group}/${item.slug}`}
+                      to={`/${group.group}/${item.slug}`}
                       label={item.label}
                       index={index++}
                     />
