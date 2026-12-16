@@ -35,6 +35,8 @@ export type Doodle = {
   opacity?: number;
   /** Optional override coordinates on narrow (< 768px) mobile viewports. */
   mobile?: { x: number; y: number };
+  /** Restrict visibility to desktop (>= 768px) or mobile (< 768px). */
+  visibility?: "desktop" | "mobile";
 };
 
 const ROSE_EYE = "/landing/rose-eye.webp";
@@ -61,6 +63,19 @@ export const doodles: Doodle[] = [
     w: 672,
     h: 464,
     crop: { left: -0.03, top: -5.96, width: 100.06, height: 105.96 },
+    visibility: "desktop",
+  },
+  {
+    id: "dragon-mobile",
+    label: "Pencil dragon sketch",
+    src: "/landing/biochem-dragon.webp",
+    step: 5,
+    x: 695,
+    y: -90,
+    w: 280,
+    h: 166,
+    crop: { left: -35.37, top: -10.08, width: 136.05, height: 168.07 },
+    visibility: "mobile",
   },
   {
     id: "figures",
@@ -130,7 +145,7 @@ export const doodles: Doodle[] = [
     w: 147.13,
     h: 152.63,
     inner: { w: 113, h: 122, transform: "rotate(-19.42deg)" },
-    mobile: { x: 840, y: -85 },
+    mobile: { x: 440, y: 270 },
   },
   {
     id: "heart-small",
@@ -142,7 +157,7 @@ export const doodles: Doodle[] = [
     w: 68.64,
     h: 70.07,
     inner: { w: 48.82, h: 52.72, transform: "rotate(30deg)" },
-    mobile: { x: 915, y: -15 },
+    mobile: { x: 505, y: 345 },
   },
   {
     id: "crown",
@@ -154,7 +169,7 @@ export const doodles: Doodle[] = [
     w: 83,
     h: 84,
     opacity: 0.8,
-    mobile: { x: 680, y: -70 },
+    mobile: { x: 605, y: -25 },
   },
   {
     id: "firework",
@@ -167,6 +182,7 @@ export const doodles: Doodle[] = [
     h: 90.84,
     opacity: 0.7,
     inner: { w: 71.97, h: 63.35, transform: "rotate(-30deg) scale(-1, 1)" },
+    mobile: { x: 585, y: -110 },
   },
   {
     id: "star",

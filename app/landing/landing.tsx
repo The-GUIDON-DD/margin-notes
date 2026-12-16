@@ -85,11 +85,11 @@ const fadeInAfterWriting = (extraMs: number) =>
 function Intro() {
   return (
     <section
-      className="flex flex-col items-center font-hand"
+      className="flex flex-col items-center justify-center font-hand"
       style={{
         minHeight: `max(100svh, ${u(952)})`,
-        paddingTop: u(263),
-        paddingBottom: u(111),
+        paddingTop: `max(48px, ${u(96)})`,
+        paddingBottom: `max(48px, ${u(96)})`,
       }}
     >
       <div
@@ -386,10 +386,17 @@ function DoodleImage({ doodle: d, tilt }: { doodle: Doodle; tilt: number }) {
     />
   );
 
+  const visibilityClass =
+    d.visibility === "desktop"
+      ? "hidden md:block"
+      : d.visibility === "mobile"
+        ? "md:hidden"
+        : "";
+
   return (
     <div
       data-step
-      className="doodle absolute"
+      className={`doodle absolute ${visibilityClass}`.trim()}
       style={
         {
           ...stepDelay(d.step),
