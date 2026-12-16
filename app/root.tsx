@@ -14,6 +14,7 @@ import { GridBackground } from "./components/GridBackground";
 import { Header } from "./components/Header";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", type: "image/png", href: "/logo-blue.png" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",

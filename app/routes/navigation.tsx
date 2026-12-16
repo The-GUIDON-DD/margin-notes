@@ -72,7 +72,7 @@ function GroupHeading({
   return (
     <h2
       id={`group-${group.group}`}
-      className="bubble-in relative font-hand text-[1.05em] leading-none"
+      className="bubble-in relative font-hand text-[1.35em] leading-none lg:text-[1.05em]"
     >
       {group.heading}
       {/* Hand-drawn underline */}
