@@ -73,8 +73,8 @@ export const doodles: Doodle[] = [
     x: 695,
     y: -90,
     w: 280,
-    h: 166,
-    crop: { left: -35.37, top: -10.08, width: 136.05, height: 168.07 },
+    h: 168,
+    crop: { left: -35.37, top: -8.62, width: 136.05, height: 165.84 },
     visibility: "mobile",
   },
   {
@@ -122,7 +122,7 @@ export const doodles: Doodle[] = [
     h: 291,
     transform: "rotate(180deg) scale(1, -1)",
     crop: { left: 0.06, top: -127.32, width: 429.89, height: 354.81 },
-    mobile: { x: 465, y: -125 },
+    mobile: { x: 455, y: -145 },
   },
   {
     id: "theo",
@@ -169,7 +169,7 @@ export const doodles: Doodle[] = [
     w: 83,
     h: 84,
     opacity: 0.8,
-    mobile: { x: 605, y: -25 },
+    mobile: { x: 615, y: -15 },
   },
   {
     id: "firework",
@@ -182,7 +182,7 @@ export const doodles: Doodle[] = [
     h: 90.84,
     opacity: 0.7,
     inner: { w: 71.97, h: 63.35, transform: "rotate(-30deg) scale(-1, 1)" },
-    mobile: { x: 585, y: -110 },
+    mobile: { x: 590, y: -95 },
   },
   {
     id: "star",

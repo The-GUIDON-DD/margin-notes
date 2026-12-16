@@ -224,7 +224,6 @@ function Collage() {
       id="doodles"
       aria-labelledby="landing-title"
       className="relative flex items-center overflow-hidden"
-      style={{ minHeight: `max(100svh, ${u(950)})` }}
     >
       <div
         ref={ref}
@@ -333,7 +332,7 @@ function GridPaper() {
               left: u(left),
               top: u(-167.63),
               width: u(1109),
-              height: `max(100svh, ${u(1188)})`,
+              height: `max(100svh, ${u(1260)})`,
               backgroundImage:
                 "linear-gradient(to bottom, rgba(189,193,205,0) 0%, rgba(189,193,205,0.4) 50.402%)",
               maskImage: "url(/landing/grid.webp)",
