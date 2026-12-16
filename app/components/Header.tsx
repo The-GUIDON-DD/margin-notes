@@ -48,7 +48,7 @@ export function Header() {
       <nav className="justify-self-start pt-0.5 sm:pt-1 md:pt-1.5">
         <Link
           to="/navigation"
-          className="font-hand text-2xl leading-none uppercase transition-opacity [-webkit-text-stroke:0.35px_currentColor] hover:opacity-60 sm:text-3xl md:text-[2.125rem]"
+          className="font-hand text-3xl leading-none uppercase transition-opacity [-webkit-text-stroke:0.35px_currentColor] hover:opacity-60 md:text-[2.125rem]"
         >
           Explore
         </Link>
@@ -57,12 +57,12 @@ export function Header() {
       <div className="col-start-2 flex flex-col items-center text-center">
         <Link
           to={seenIntro ? "/#doodles" : "/"}
-          className="font-display text-2xl leading-none sm:text-4xl md:text-5xl"
+          className="whitespace-nowrap font-display text-[2rem] leading-none sm:text-4xl md:text-5xl"
         >
           Margin Notes
         </Link>
         {pageTitle && (
-          <h1 className="mt-1.5 font-hand text-2xl leading-none uppercase [-webkit-text-stroke:0.3px_currentColor] sm:text-3xl md:text-[2.125rem]">
+          <h1 className="mt-1.5 font-hand text-[1.75rem] leading-none uppercase [-webkit-text-stroke:0.3px_currentColor] sm:text-3xl md:text-[2.125rem]">
             {pageTitle}
           </h1>
         )}
