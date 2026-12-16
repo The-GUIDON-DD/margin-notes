@@ -15,37 +15,43 @@ export default function Navigation() {
   let index = 0;
 
   return (
-    // Sizes are fluid and tuned against the 1440px wireframe: the two groups
-    // sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
-    // scales with `em`. Stacked (< lg), the text scales with the phone width.
-    <main className="mx-auto flex w-full flex-col items-center gap-y-[2.2em] px-4 pt-[clamp(2.5rem,6vw,6rem)] pb-24 text-[clamp(1.5rem,5.4vw,2rem)] sm:px-8 lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:px-0 lg:text-[min(2.5vw,2.75rem)]">
-      {categoryGroups.map((group, g) => (
-        <section
-          key={group.group}
-          aria-labelledby={`group-${group.group}`}
-          className="flex flex-col items-center"
-        >
-          <GroupHeading group={group} accent={g === 0 ? "dashes" : "burst"} />
-          <ul className="mt-[1.4em] flex w-fit max-w-full flex-col items-start gap-y-[0.55em]">
-            {pairs(group.items).map((row) => (
-              <li
-                key={row[0].slug}
-                className="flex flex-wrap items-center gap-x-[0.6em] gap-y-[0.55em]"
-              >
-                {row.map((item) => (
-                  <CategoryBubble
-                    key={item.slug}
-                    to={`/navigation/${group.group}/${item.slug}`}
-                    label={item.label}
-                    index={index++}
-                  />
-                ))}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </main>
+    <>
+      {/* Sizes are fluid and tuned against the 1440px wireframe: the two groups
+          sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
+          scales with `em`. Stacked (< lg), the text scales with the phone width. */}
+      <main className="mx-auto flex w-full flex-col items-center gap-y-[2.2em] px-4 pt-[clamp(2.5rem,6vw,6rem)] pb-14 text-[clamp(1.5rem,5.4vw,2rem)] sm:px-8 lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:px-0 lg:text-[min(2.5vw,2.75rem)]">
+        {categoryGroups.map((group, g) => (
+          <section
+            key={group.group}
+            aria-labelledby={`group-${group.group}`}
+            className="flex flex-col items-center"
+          >
+            <GroupHeading group={group} accent={g === 0 ? "dashes" : "burst"} />
+            <ul className="mt-[1.4em] flex w-fit max-w-full flex-col items-start gap-y-[0.55em]">
+              {pairs(group.items).map((row) => (
+                <li
+                  key={row[0].slug}
+                  className="flex flex-wrap items-center gap-x-[0.6em] gap-y-[0.55em]"
+                >
+                  {row.map((item) => (
+                    <CategoryBubble
+                      key={item.slug}
+                      to={`/navigation/${group.group}/${item.slug}`}
+                      label={item.label}
+                      index={index++}
+                    />
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </main>
+      <footer className="pb-10 text-center font-hand text-2xl text-ink md:text-3xl">
+        <span className="mr-[0.15em] font-sans text-[0.55em]">©</span>2026 The
+        Guidon
+      </footer>
+    </>
   );
 }
 
