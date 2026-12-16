@@ -1,6 +1,7 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
 import { arrowRight, type Doodle, doodles } from "./doodles";
 import {
   HandwritingDefs,
@@ -29,6 +30,20 @@ function useSmoothScroll() {
 }
 
 export function Landing() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash !== "#doodles") return;
+    const scrollToCollage = () => {
+      document.getElementById("doodles")?.scrollIntoView({
+        behavior: "instant",
+      });
+    };
+    scrollToCollage();
+    const raf = requestAnimationFrame(scrollToCollage);
+    return () => cancelAnimationFrame(raf);
+  }, [hash]);
+
   useSmoothScroll();
 
   return (
@@ -71,7 +86,11 @@ function Intro() {
   return (
     <section
       className="flex flex-col items-center font-hand"
-      style={{ minHeight: u(952), paddingTop: u(263), paddingBottom: u(111) }}
+      style={{
+        minHeight: `max(100svh, ${u(952)})`,
+        paddingTop: u(263),
+        paddingBottom: u(111),
+      }}
     >
       <div
         className="flex flex-col"
@@ -163,14 +182,22 @@ function useReveal() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.location.hash === "#doodles") {
+      sessionStorage.setItem("mn-intro-seen", "1");
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Already on screen (e.g. reload mid-page): leave it fully drawn.
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.5) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.5) {
+      sessionStorage.setItem("mn-intro-seen", "1");
+      return;
+    }
 
     setState("pending");
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
+          sessionStorage.setItem("mn-intro-seen", "1");
           setState("shown");
           io.disconnect();
         }
@@ -229,8 +256,9 @@ function Collage() {
             <DoodleImage key={d.id} doodle={d} tilt={i % 2 ? 2.5 : -2.5} />
           ))}
 
-          <a
-            href="/navigation"
+          <Link
+            to="/navigation"
+            onClick={() => sessionStorage.setItem("mn-intro-seen", "1")}
             data-step
             className="cta absolute block text-black"
             style={{
@@ -280,7 +308,7 @@ function Collage() {
                 }}
               />
             </span>
-          </a>
+          </Link>
 
           <DoodleImage doodle={arrowRight} tilt={-6} />
         </div>
