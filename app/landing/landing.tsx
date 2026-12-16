@@ -223,13 +223,13 @@ function Collage() {
     <section
       id="doodles"
       aria-labelledby="landing-title"
-      className="relative overflow-hidden"
-      style={{ height: u(950) }}
+      className="relative flex items-center overflow-hidden"
+      style={{ minHeight: `max(100svh, ${u(950)})` }}
     >
       <div
         ref={ref}
         data-reveal={state}
-        className="collage absolute top-0 left-1/2"
+        className="collage relative left-1/2 flex-none"
         style={{ width: u(1440), height: u(950), marginLeft: u(-720) }}
       >
         <GridPaper />
@@ -333,16 +333,16 @@ function GridPaper() {
               left: u(left),
               top: u(-167.63),
               width: u(1109),
-              height: u(1188),
+              height: `max(100svh, ${u(1188)})`,
               backgroundImage:
                 "linear-gradient(to bottom, rgba(189,193,205,0) 0%, rgba(189,193,205,0.4) 50.402%)",
               maskImage: "url(/landing/grid.webp)",
               maskMode: "alpha",
-              maskRepeat: "no-repeat",
+              maskRepeat: "repeat-y",
               maskSize,
               maskPosition,
               WebkitMaskImage: "url(/landing/grid.webp)",
-              WebkitMaskRepeat: "no-repeat",
+              WebkitMaskRepeat: "repeat-y",
               WebkitMaskSize: maskSize,
               WebkitMaskPosition: maskPosition,
             }}
