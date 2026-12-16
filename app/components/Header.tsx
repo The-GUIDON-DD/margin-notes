@@ -52,7 +52,7 @@ export function Header() {
           Margin Notes
         </Link>
         {pageTitle && (
-          <h1 className="mt-1 font-hand text-base leading-none uppercase md:text-xl">
+          <h1 className="mt-1.5 font-hand text-xl leading-none uppercase sm:text-2xl md:text-[1.75rem]">
             {pageTitle}
           </h1>
         )}
