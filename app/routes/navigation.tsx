@@ -90,40 +90,52 @@ function GroupHeading({
   );
 }
 
-/** Little emphasis strokes, top-left of the heading. */
+/** Three small outlined teardrop accents, top-left of the heading. */
 function Dashes() {
   return (
     <svg
-      viewBox="0 0 30 26"
+      viewBox="0 0 36 28"
       aria-hidden="true"
-      className="absolute -top-[1.3em] -left-[0.9em] h-[1.1em] w-[1.25em] overflow-visible text-ink/70"
+      className="absolute -top-[1.05em] -left-[0.85em] h-[1.1em] w-[1.4em] overflow-visible text-ink/60"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.35"
       strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path d="M2 22 9 15" />
-      <path d="M9 18 13 6" />
-      <path d="M17 17 20 3" />
-      <path d="M23 18 27 8" />
+      <path
+        d="M11 21C7 19 2 15 3.5 12C5 9.5 8.5 13 11 21Z"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d="M16 19C13 13 11 5.5 13.5 4.5C16 3.5 17.5 11.5 16 19Z"
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d="M21.5 19C20.5 14 21 8.5 23.5 8.5C25.5 8.5 24 14.5 21.5 19Z"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }
 
-/** Zig-zag spark, top-right of the heading. */
+/** Hand-drawn crown burst accent, top-right of the heading. */
 function Burst() {
   return (
     <svg
-      viewBox="0 0 30 30"
+      viewBox="0 0 34 26"
       aria-hidden="true"
-      className="absolute -top-[1.3em] -right-[1.5em] h-[1.25em] w-[1.25em] overflow-visible text-ink/70"
+      className="absolute -top-[1.05em] -right-[1.3em] h-[1.1em] w-[1.4em] overflow-visible text-ink/60"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.35"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M3 6 9 11 10 3 14 12 20 6 17 15 27 14 18 19 24 25" />
+      <path
+        d="M4 16C3 11 2.5 6.5 4.5 6C6.5 5.5 8.5 10.5 10.5 12C11.5 8 13 2.5 15 2.5C17 2.5 17.5 8.5 18.5 12C22 9.5 26.5 6.5 28 7.5C29.5 8.5 25.5 13 22.5 15.5C26.5 16.5 31 18 30.5 19.8C30 21.5 25.5 21.5 22 21.5"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }
