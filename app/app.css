@@ -150,6 +150,22 @@ body {
   --u: max(calc(100vw / 1440), min(calc(100vw / 600), 0.7px));
 }
 
+.doodle {
+  left: calc(var(--u) * var(--dx));
+  top: calc(var(--u) * var(--dy));
+}
+
+@media (max-width: 767px) {
+  #doodles {
+    --u: clamp(0.68px, calc(100vw / 540), 0.85px);
+  }
+
+  .doodle {
+    left: calc(var(--u) * var(--mx, var(--dx)));
+    top: calc(var(--u) * var(--my, var(--dy)));
+  }
+}
+
 /* Intro: prototype fades the copy from paper colour to ink. */
 @media (prefers-reduced-motion: no-preference) {
   .ink-in {

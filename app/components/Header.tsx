@@ -45,10 +45,10 @@ export function Header() {
 
   return (
     <header className="grid grid-cols-[1fr_auto_1fr] items-start gap-x-2 px-4 pt-6 pb-4 sm:gap-x-4 sm:px-8 md:px-12 md:pt-8">
-      <nav className="justify-self-start pt-1 sm:pt-1.5 md:pt-2">
+      <nav className="justify-self-start pt-0.5 sm:pt-1 md:pt-1.5">
         <Link
           to="/navigation"
-          className="font-hand text-xl leading-none uppercase transition-opacity hover:opacity-60 sm:text-2xl md:text-3xl"
+          className="font-hand text-2xl leading-none uppercase transition-opacity [-webkit-text-stroke:0.35px_currentColor] hover:opacity-60 sm:text-3xl md:text-[2.125rem]"
         >
           Explore
         </Link>
@@ -62,7 +62,7 @@ export function Header() {
           Margin Notes
         </Link>
         {pageTitle && (
-          <h1 className="mt-1.5 font-hand text-xl leading-none uppercase sm:text-2xl md:text-[1.75rem]">
+          <h1 className="mt-1.5 font-hand text-2xl leading-none uppercase [-webkit-text-stroke:0.3px_currentColor] sm:text-3xl md:text-[2.125rem]">
             {pageTitle}
           </h1>
         )}

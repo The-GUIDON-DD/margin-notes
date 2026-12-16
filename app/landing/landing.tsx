@@ -234,7 +234,7 @@ function Collage() {
       >
         <GridPaper />
 
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-visible md:overflow-hidden">
           {/* Figma paints the title text-path beneath the doodles. */}
           <h1
             id="landing-title"
@@ -390,13 +390,16 @@ function DoodleImage({ doodle: d, tilt }: { doodle: Doodle; tilt: number }) {
     <div
       data-step
       className="doodle absolute"
-      style={{
-        ...stepDelay(d.step),
-        left: u(d.x),
-        top: u(d.y),
-        width: u(d.w),
-        height: u(d.h),
-      }}
+      style={
+        {
+          ...stepDelay(d.step),
+          "--dx": d.x,
+          "--dy": d.y,
+          ...(d.mobile ? { "--mx": d.mobile.x, "--my": d.mobile.y } : {}),
+          width: u(d.w),
+          height: u(d.h),
+        } as CSSProperties
+      }
     >
       <div className="doodle-hover absolute inset-0" style={hoverStyle}>
         {d.inner ? (

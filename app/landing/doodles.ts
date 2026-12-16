@@ -33,6 +33,8 @@ export type Doodle = {
   /** Transform applied to the whole (unrotated) box. */
   transform?: string;
   opacity?: number;
+  /** Optional override coordinates on narrow (< 768px) mobile viewports. */
+  mobile?: { x: number; y: number };
 };
 
 const ROSE_EYE = "/landing/rose-eye.webp";
@@ -92,6 +94,7 @@ export const doodles: Doodle[] = [
     w: 189,
     h: 291,
     crop: { left: -330.16, top: -186.94, width: 429.89, height: 354.81 },
+    mobile: { x: 755, y: 895 },
   },
   {
     id: "eye",
@@ -104,6 +107,7 @@ export const doodles: Doodle[] = [
     h: 291,
     transform: "rotate(180deg) scale(1, -1)",
     crop: { left: 0.06, top: -127.32, width: 429.89, height: 354.81 },
+    mobile: { x: 465, y: -125 },
   },
   {
     id: "theo",
@@ -126,6 +130,7 @@ export const doodles: Doodle[] = [
     w: 147.13,
     h: 152.63,
     inner: { w: 113, h: 122, transform: "rotate(-19.42deg)" },
+    mobile: { x: 840, y: -85 },
   },
   {
     id: "heart-small",
@@ -137,6 +142,7 @@ export const doodles: Doodle[] = [
     w: 68.64,
     h: 70.07,
     inner: { w: 48.82, h: 52.72, transform: "rotate(30deg)" },
+    mobile: { x: 915, y: -15 },
   },
   {
     id: "crown",
@@ -148,6 +154,7 @@ export const doodles: Doodle[] = [
     w: 83,
     h: 84,
     opacity: 0.8,
+    mobile: { x: 680, y: -70 },
   },
   {
     id: "firework",
@@ -171,6 +178,7 @@ export const doodles: Doodle[] = [
     w: 83,
     h: 84,
     opacity: 0.8,
+    mobile: { x: 905, y: 945 },
   },
   {
     id: "flower",
@@ -183,6 +191,7 @@ export const doodles: Doodle[] = [
     h: 81.1,
     opacity: 0.7,
     inner: { w: 66, h: 72, transform: "rotate(-8.64deg)" },
+    mobile: { x: 485, y: 950 },
   },
   {
     id: "sparks",
