@@ -35,7 +35,6 @@ export type Doodle = {
   opacity?: number;
 };
 
-const SPRITES = "/landing/doodle-sprites.webp";
 const ROSE_EYE = "/landing/rose-eye.webp";
 
 export const doodles: Doodle[] = [
@@ -142,19 +141,18 @@ export const doodles: Doodle[] = [
   {
     id: "crown",
     label: "",
-    src: SPRITES,
+    src: "/landing/crown.svg",
     step: 9,
     x: 272,
     y: 127,
     w: 83,
     h: 84,
     opacity: 0.8,
-    crop: { left: -214.49, top: 0, width: 886.96, height: 874.29 },
   },
   {
     id: "firework",
     label: "",
-    src: SPRITES,
+    src: "/landing/firework.svg",
     step: 9,
     x: 355,
     y: 49,
@@ -162,24 +160,22 @@ export const doodles: Doodle[] = [
     h: 90.84,
     opacity: 0.7,
     inner: { w: 71.97, h: 63.35, transform: "rotate(-30deg) scale(-1, 1)" },
-    crop: { left: -217.25, top: -320.06, width: 545.67, height: 618.45 },
   },
   {
     id: "star",
     label: "",
-    src: SPRITES,
+    src: "/landing/star.svg",
     step: 9,
     x: 1378,
     y: 713,
     w: 83,
     h: 84,
     opacity: 0.8,
-    crop: { left: -114.29, top: -699.41, width: 886.96, height: 874.29 },
   },
   {
     id: "flower",
     label: "",
-    src: "/landing/flower.webp",
+    src: "/landing/flower.svg",
     step: 9,
     x: 411,
     y: 847,
@@ -187,7 +183,6 @@ export const doodles: Doodle[] = [
     h: 81.1,
     opacity: 0.7,
     inner: { w: 66, h: 72, transform: "rotate(-8.64deg)" },
-    crop: { left: -398.77, top: -36.36, width: 913.58, height: 560.23 },
   },
   {
     id: "sparks",
@@ -202,7 +197,7 @@ export const doodles: Doodle[] = [
   {
     id: "arrow-left",
     label: "",
-    src: SPRITES,
+    src: "/landing/arrow-left.svg",
     step: 9,
     x: 408,
     y: 501,
@@ -210,7 +205,6 @@ export const doodles: Doodle[] = [
     h: 140.3,
     opacity: 0.7,
     inner: { w: 102.44, h: 95.98, transform: "rotate(45deg)" },
-    crop: { left: -145.87, top: -131.81, width: 718.65, height: 765.16 },
   },
 ];
 
@@ -218,7 +212,7 @@ export const doodles: Doodle[] = [
 export const arrowRight: Doodle = {
   id: "arrow-right",
   label: "",
-  src: SPRITES,
+  src: "/landing/arrow-right.svg",
   step: 9,
   x: 909.94,
   y: 539.03,
@@ -226,5 +220,4 @@ export const arrowRight: Doodle = {
   h: 107.25,
   opacity: 0.7,
   inner: { w: 112.25, h: 36.23, transform: "rotate(47.51deg) scale(-1, 1)" },
-  crop: { left: -551.31, top: -887.88, width: 655.86, height: 2027.08 },
 };
