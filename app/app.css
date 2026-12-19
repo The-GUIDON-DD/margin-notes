@@ -541,17 +541,32 @@ dialog.artist-modal::backdrop {
     linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
   background-size: 36px 36px;
   -webkit-mask-image: radial-gradient(
-    circle 7.5px at 22px 24px,
-    transparent 7px,
-    black 7.5px
+    circle 6px at 18px 24px,
+    transparent 5.5px,
+    black 6px
   );
   mask-image: radial-gradient(
-    circle 7.5px at 22px 24px,
-    transparent 7px,
-    black 7.5px
+    circle 6px at 18px 24px,
+    transparent 5.5px,
+    black 6px
   );
   -webkit-mask-size: 100% 48px;
   mask-size: 100% 48px;
   -webkit-mask-repeat: repeat-y;
   mask-repeat: repeat-y;
+}
+
+@media (min-width: 640px) {
+  .notebook-sheet {
+    -webkit-mask-image: radial-gradient(
+      circle 7.5px at 22px 24px,
+      transparent 7px,
+      black 7.5px
+    );
+    mask-image: radial-gradient(
+      circle 7.5px at 22px 24px,
+      transparent 7px,
+      black 7.5px
+    );
+  }
 }

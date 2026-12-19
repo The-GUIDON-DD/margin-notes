@@ -17,6 +17,7 @@ export function ArtistModal({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const titleId = useId();
   const [selected, setSelected] = useState<Doodle | null>(doodle);
 
@@ -116,54 +117,63 @@ export function ArtistModal({
       aria-labelledby={titleId}
       onClose={handleClose}
       {...({ closedby: "any" } as Record<string, string>)}
-      className="artist-modal m-auto max-h-[90dvh] w-[min(920px,calc(100vw-24px))] overflow-visible border-0 bg-transparent p-0 text-ink"
+      className="artist-modal m-auto max-h-[84dvh] w-[min(920px,calc(100vw-28px))] overflow-visible border-0 bg-transparent p-0 text-ink sm:max-h-[90dvh]"
     >
       {doodle && activeDrawing && (
-        <div
-          // Focus container on open so showModal() doesn't focus/reveal a sr-only button on pointer click.
-          tabIndex={-1}
-          className="notebook-drop max-h-[90dvh] outline-none md:h-[min(560px,90dvh)]"
-        >
-          <div className="notebook-sheet flex max-h-[90dvh] flex-col md:h-full">
-            <button
-              type="button"
-              onClick={handleClose}
-              className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:right-4 focus-visible:z-50 focus-visible:rounded-full focus-visible:border-2 focus-visible:border-ink focus-visible:bg-[#fdf2c0] focus-visible:px-4 focus-visible:py-1.5 focus-visible:font-sans focus-visible:text-sm focus-visible:font-semibold"
-            >
-              Close artist story
-            </button>
+        <div className="notebook-drop h-[min(84dvh,640px)] outline-none md:h-[min(560px,90dvh)]">
+          <div className="notebook-sheet flex h-full flex-col">
+            {/* Header sits cleanly on the first two 36px grid rows (72px) */}
+            <div className="flex min-h-[72px] shrink-0 items-center justify-between gap-2 pr-3 pl-9 py-2 sm:gap-3 sm:pr-6 sm:pl-14">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-x-3.5">
+                <h1
+                  id={titleId}
+                  className="font-display text-2xl leading-none sm:text-4xl"
+                >
+                  {displayName}
+                </h1>
+                {profile?.affiliation && (
+                  <span className="inline-flex items-center rounded-full border-[1.5px] border-ink bg-[#fdf2c0] px-2.5 py-0.5 font-sans text-xs leading-none font-semibold tracking-wide sm:border-2 sm:px-3.5 sm:py-1 sm:text-base">
+                    {profile.affiliation}
+                  </span>
+                )}
+              </div>
 
-            {/* Header aligns directly on the second 36px grid line (72px) */}
-            <div className="flex min-h-[72px] shrink-0 flex-wrap items-center gap-x-3.5 gap-y-2 pr-5 pl-12 py-2 sm:pr-8 sm:pl-14">
-              <h1
-                id={titleId}
-                className="font-display text-2xl leading-none sm:text-4xl"
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label="Close modal"
+                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink/55 transition-colors hover:bg-ink/8 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 sm:size-10"
               >
-                {displayName}
-              </h1>
-              {profile?.affiliation && (
-                <span className="inline-flex items-center rounded-full border-2 border-ink bg-[#fdf2c0] px-3.5 py-1 font-sans text-sm leading-none font-semibold tracking-wide sm:text-base">
-                  {profile.affiliation}
-                </span>
-              )}
+                <svg
+                  viewBox="0 0 20 20"
+                  className="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 5l10 10M15 5L5 15" />
+                </svg>
+              </button>
             </div>
 
-            {/* Notebook page body */}
-            <div className="grid min-h-0 flex-1 gap-6 overflow-y-auto pr-5 pl-12 pt-4 pb-6 sm:pr-8 sm:pl-14 sm:pt-5 md:grid-cols-[1.05fr_1fr] md:gap-8">
+            {/* Notebook page body (carousel first on mobile, two columns on md+) */}
+            <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto pr-4 pl-9 pt-3 pb-5 sm:pr-8 sm:pl-14 sm:pt-5 sm:pb-6 md:grid-cols-[1.05fr_1fr] md:gap-8">
               {/* Artist story */}
               <section
                 aria-label="Artist story"
-                className="flex min-w-0 flex-col gap-3.5"
+                className="flex min-w-0 flex-col gap-3"
               >
                 <div>
-                  <h2 className="inline-block font-display text-2xl leading-none sm:text-[1.65rem]">
+                  <h2 className="inline-block font-display text-[1.4rem] leading-none sm:text-[1.65rem]">
                     Behind the margins
                   </h2>
                   <svg
                     viewBox="0 0 120 8"
                     preserveAspectRatio="none"
                     aria-hidden="true"
-                    className="mt-1 h-1.5 w-36 overflow-visible text-ink/70"
+                    className="mt-1 h-1.5 w-32 overflow-visible text-ink/70 sm:w-36"
                   >
                     <path
                       d="M1 5C28 3 62 5 119 3.5"
@@ -176,7 +186,7 @@ export function ArtistModal({
                   </svg>
                 </div>
 
-                <div className="space-y-3.5 font-hand text-[1.4rem] leading-[1.32] text-ink sm:text-[1.55rem] sm:leading-[1.35]">
+                <div className="space-y-3 font-hand text-[1.3rem] leading-[1.32] text-ink sm:space-y-3.5 sm:text-[1.55rem] sm:leading-[1.35]">
                   {profile ? (
                     profile.story.map((paragraph) => (
                       <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -187,27 +197,46 @@ export function ArtistModal({
                 </div>
               </section>
 
-              {/* Artist's gallery carousel (fixed stage size) */}
+              {/* Artist's gallery carousel (fixed stage size; shown first on mobile) */}
               <section
                 aria-label="Gallery of drawings"
-                className="flex min-w-0 flex-col gap-3"
+                className="order-first flex min-w-0 flex-col gap-2.5 md:order-last md:gap-3"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="font-display text-2xl leading-none sm:text-[1.65rem]">
+                  <h2 className="font-display text-[1.4rem] leading-none sm:text-[1.65rem]">
                     Margin drawings
                   </h2>
-                  <span className="font-hand text-lg text-ink/75">
+                  <span className="font-hand text-base text-ink/75 sm:text-lg">
                     {artistDoodles.length}{" "}
                     {artistDoodles.length === 1 ? "sketch" : "sketches"}
                   </span>
                 </div>
 
-                {/* Fixed-size drawing stage */}
-                <div className="relative flex h-[270px] w-full items-center justify-center rounded-xl border-[1.5px] border-ink/20 bg-white/85 px-11 py-3 shadow-xs sm:h-[330px]">
+                {/* Fixed-size drawing stage with touch swipe */}
+                <div
+                  onTouchStart={(e) => {
+                    touchStartX.current = e.touches[0]?.clientX ?? null;
+                  }}
+                  onTouchEnd={(e) => {
+                    if (
+                      touchStartX.current === null ||
+                      artistDoodles.length <= 1
+                    )
+                      return;
+                    const deltaX =
+                      (e.changedTouches[0]?.clientX ?? touchStartX.current) -
+                      touchStartX.current;
+                    touchStartX.current = null;
+                    if (Math.abs(deltaX) > 36) {
+                      goTo(currentIndex + (deltaX < 0 ? 1 : -1));
+                    }
+                  }}
+                  className="relative flex h-[200px] w-full touch-pan-y items-center justify-center rounded-xl border-[1.5px] border-ink/20 bg-white/85 px-10 py-2.5 shadow-xs sm:h-[330px] sm:px-11 sm:py-3"
+                >
                   {artistDoodles.length > 1 && (
                     <span
                       aria-live="polite"
-                      className="absolute top-2.5 right-2.5 z-10 rounded-full border border-ink/80 bg-[#fdf2c0] px-2.5 py-0.5 font-sans text-xs leading-none font-semibold tabular-nums text-ink"
+                      className="absolute top-2 right-2 z-10 rounded-full border border-ink/80 bg-[#fdf2c0] px-2 py-0.5 font-sans text-[11px] leading-none font-semibold tabular-nums text-ink sm:top-2.5 sm:right-2.5 sm:px-2.5 sm:text-xs"
                     >
                       {currentIndex + 1} / {artistDoodles.length}
                     </span>
@@ -218,7 +247,7 @@ export function ArtistModal({
                       type="button"
                       onClick={() => goTo(currentIndex - 1)}
                       aria-label="Previous drawing"
-                      className="absolute top-1/2 left-2.5 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-paper/95 text-ink shadow-xs transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
+                      className="absolute top-1/2 left-2 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-paper/95 text-ink shadow-xs transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 sm:left-2.5"
                     >
                       <svg
                         viewBox="0 0 20 20"
@@ -256,7 +285,7 @@ export function ArtistModal({
                       type="button"
                       onClick={() => goTo(currentIndex + 1)}
                       aria-label="Next drawing"
-                      className="absolute top-1/2 right-2.5 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-paper/95 text-ink shadow-xs transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
+                      className="absolute top-1/2 right-2 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-paper/95 text-ink shadow-xs transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 sm:right-2.5"
                     >
                       <svg
                         viewBox="0 0 20 20"
@@ -275,7 +304,7 @@ export function ArtistModal({
                 </div>
 
                 {/* Slide indicator dots + subject metadata */}
-                <div className="flex flex-col items-center gap-2">
+                <div className="flex flex-col items-center gap-1.5 sm:gap-2">
                   {artistDoodles.length > 1 && (
                     <ul
                       aria-label={`Choose drawing by ${displayName}`}
@@ -302,7 +331,7 @@ export function ArtistModal({
                     </ul>
                   )}
 
-                  <p className="text-center font-hand text-xl leading-tight text-ink">
+                  <p className="text-center font-hand text-lg leading-tight text-ink sm:text-xl">
                     in {activeDrawing.subject}{" "}
                     <span className="text-ink/60">
                       · {CATEGORIES[activeDrawing.category]}
