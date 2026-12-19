@@ -21,10 +21,10 @@ import {
  * (~2 strokes per letter); PEN_SPEED (font units/ms) only slows long strokes.
  * Current values write the intro in about 5.5s.
  */
-export const PEN_SPEED = 45;
-const MIN_STROKE_MS = 8;
+export const PEN_SPEED = 95;
+const MIN_STROKE_MS = 5;
 const PEN_LIFT_MS = 0;
-const WORD_GAP_MS = 10;
+const WORD_GAP_MS = 6;
 
 type PlannedStroke = { id: string; startMs: number; durationMs: number };
 type PlannedGlyph = {
@@ -40,6 +40,22 @@ export type PlannedParagraph = {
 
 const glyphId = (char: string) => `hw-${char.codePointAt(0)}`;
 const strokeId = (char: string, k: number) => `${glyphId(char)}-${k}`;
+
+export function breakLines(text: string, maxChars = 84): string[] {
+  const lines: string[] = [];
+  let current = "";
+  for (const word of text.split(" ")) {
+    const next = current ? `${current} ${word}` : word;
+    if (current && next.length > maxChars) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
 
 /**
  * Lays out paragraphs (each a list of lines) on one shared timeline.

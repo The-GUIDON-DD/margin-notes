@@ -54,12 +54,6 @@ body {
   color-scheme: light;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 /* ---------- Gallery category bubbles ---------- */
 
 .bubble {
@@ -146,8 +140,30 @@ body {
  * Narrower: it stops shrinking at 0.7–0.625 so text stays legible and the
  * collage crops at the sides instead.
  */
-.landing {
+.landing,
+#ending {
   --u: max(calc(100vw / 1440), min(calc(100vw / 600), 0.7px));
+}
+
+.doodle {
+  left: calc(var(--u) * var(--dx));
+  top: calc(var(--u) * var(--dy));
+}
+
+#doodles {
+  min-height: max(100svh, calc(var(--u) * 950));
+}
+
+@media (max-width: 767px) {
+  #doodles {
+    --u: clamp(0.68px, calc(100vw / 540), 0.85px);
+    min-height: max(100svh, calc(var(--u) * 1200));
+  }
+
+  .doodle {
+    left: calc(var(--u) * var(--mx, var(--dx)));
+    top: calc(var(--u) * var(--my, var(--dy)));
+  }
 }
 
 /* Intro: prototype fades the copy from paper colour to ink. */
@@ -410,6 +426,17 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+}
+
+.note-card__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   outline: none;
 }
 
@@ -459,25 +486,81 @@ body {
 }
 
 .note-card:hover .note-card__band,
-.note-card:focus-visible .note-card__band,
-.note-card:focus .note-card__band {
+.note-card:focus-within .note-card__band {
   opacity: var(--band-opacity);
 }
 
 .note-card:hover .note-card__credit,
-.note-card:focus-visible .note-card__credit,
-.note-card:focus .note-card__credit {
+.note-card:focus-within .note-card__credit {
   opacity: 1;
 }
 
-.note-card:focus-visible {
+.note-card__trigger:focus-visible {
   outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .note-card__band,
   .note-card__credit {
     transition: opacity 300ms ease-out;
+  }
+}
+
+/* Artist blurb modal (grid notebook paper refill) ---------------------------- */
+
+dialog.artist-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.artist-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(39 38 38 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.notebook-drop {
+  filter: drop-shadow(0 20px 38px rgb(39 38 38 / 0.3))
+    drop-shadow(0 3px 8px rgb(39 38 38 / 0.14));
+}
+
+.notebook-sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(
+    circle 6px at 18px 24px,
+    transparent 5.5px,
+    black 6px
+  );
+  mask-image: radial-gradient(
+    circle 6px at 18px 24px,
+    transparent 5.5px,
+    black 6px
+  );
+  -webkit-mask-size: 100% 48px;
+  mask-size: 100% 48px;
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+}
+
+@media (min-width: 640px) {
+  .notebook-sheet {
+    -webkit-mask-image: radial-gradient(
+      circle 7.5px at 22px 24px,
+      transparent 7px,
+      black 7.5px
+    );
+    mask-image: radial-gradient(
+      circle 7.5px at 22px 24px,
+      transparent 7px,
+      black 7.5px
+    );
   }
 }

@@ -1,0 +1,8 @@
+<svg viewBox="0 0 85 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>Curved arrow doodle</title>
+<g stroke="#272626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="15" cy="20" r="4.5"/>
+<path d="M5 79C7 56 21 37 31 37C39 37 40 65 51 65C63 65 71 38 75 7"/>
+<path d="M64 28L75 7L81 27"/>
+</g>
+</svg>

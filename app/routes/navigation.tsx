@@ -1,5 +1,21 @@
+import { useEffect, useRef, useState } from "react";
 import { CategoryBubble } from "../gallery/CategoryBubble";
 import { type CategoryGroup, categoryGroups } from "../gallery/categories";
+import { ENDING_COPY } from "../gallery/editorial";
+import {
+  breakLines,
+  HandwritingDefs,
+  HandwrittenParagraph,
+  planHandwriting,
+} from "../landing/handwriting";
+
+const u = (n: number) => `calc(var(--u) * ${n})`;
+
+const ENDING_PARAGRAPHS = ENDING_COPY.paragraphs.map((p) => breakLines(p, 94));
+const ENDING_PLAN = planHandwriting(ENDING_PARAGRAPHS, {
+  startMs: 150,
+  pauseMs: 220,
+});
 
 export function meta() {
   return [
@@ -12,40 +28,149 @@ export function meta() {
 }
 
 export default function Navigation() {
+  const endingRef = useRef<HTMLElement>(null);
+  const [endingVisible, setEndingVisible] = useState(false);
+
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
+    const el = endingRef.current;
+    if (!el || endingVisible) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setEndingVisible(true);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setEndingVisible(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [endingVisible]);
+
   let index = 0;
 
   return (
     <>
-      {/* Sizes are fluid and tuned against the 1440px wireframe: the two groups
-          sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
-          scales with `em`. Stacked (< lg), the text scales with the phone width. */}
-      <main className="mx-auto flex w-full flex-col items-center gap-y-[2.2em] px-4 pt-[clamp(2.5rem,6vw,6rem)] pb-14 text-[clamp(1.5rem,5.4vw,2rem)] sm:px-8 lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:px-0 lg:text-[min(2.5vw,2.75rem)]">
-        {categoryGroups.map((group, g) => (
-          <section
-            key={group.group}
-            aria-labelledby={`group-${group.group}`}
-            className="flex flex-col items-center"
-          >
-            <GroupHeading group={group} accent={g === 0 ? "dashes" : "burst"} />
-            <ul className="mt-[1.4em] flex w-fit max-w-full flex-col items-start gap-y-[0.55em]">
-              {pairs(group.items).map((row) => (
-                <li
-                  key={row[0].slug}
-                  className="flex flex-wrap items-center gap-x-[0.6em] gap-y-[0.55em]"
-                >
-                  {row.map((item) => (
-                    <CategoryBubble
-                      key={item.slug}
-                      to={`/${group.group}/${item.slug}`}
-                      label={item.label}
-                      index={index++}
-                    />
+      <main className="mx-auto w-full px-4 sm:px-8">
+        {/* Initial screen: "by Doodle" & "by Subject" navigation + Scroll cue */}
+        <div className="flex min-h-[calc(100svh-5.5rem)] flex-col items-center justify-between pb-6 lg:pb-8">
+          {/* Sizes are fluid and tuned against the 1440px wireframe: the two groups
+              sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
+              scales with `em`. Stacked (< lg), sizes tighten so all buttons + Scroll fit above the fold. */}
+          <div className="mx-auto flex w-full flex-col items-center gap-y-[1.4em] pt-[clamp(1.25rem,4vw,2rem)] pb-4 text-[clamp(1.2rem,4.5vw,1.85rem)] lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:gap-y-[2.2em] lg:pt-[clamp(2.25rem,5.5vw,5.5rem)] lg:pb-10 lg:text-[min(2.5vw,2.75rem)]">
+            {categoryGroups.map((group, g) => (
+              <section
+                key={group.group}
+                aria-labelledby={`group-${group.group}`}
+                className="flex flex-col items-center"
+              >
+                <GroupHeading
+                  group={group}
+                  accent={g === 0 ? "dashes" : "burst"}
+                />
+                <ul className="mt-[1em] flex w-fit max-w-full flex-col items-start gap-y-[0.42em] lg:mt-[1.4em] lg:gap-y-[0.55em]">
+                  {pairs(group.items).map((row) => (
+                    <li
+                      key={row[0].slug}
+                      className="flex flex-wrap items-center gap-x-[0.5em] gap-y-[0.42em] lg:gap-x-[0.6em] lg:gap-y-[0.55em]"
+                    >
+                      {row.map((item) => (
+                        <CategoryBubble
+                          key={item.slug}
+                          to={`/${group.group}/${item.slug}`}
+                          label={item.label}
+                          index={index++}
+                        />
+                      ))}
+                    </li>
                   ))}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              const reduced = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+              ).matches;
+              endingRef.current?.scrollIntoView({
+                behavior: reduced ? "instant" : "smooth",
+              });
+            }}
+            className="scroll-cue flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent pt-2 font-hand text-2xl leading-none text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-4 sm:gap-2.5 sm:pt-4 sm:text-4xl"
+          >
+            <img
+              src="/landing/scroll-arrow.svg"
+              alt=""
+              className="scroll-arrow h-7 w-4 max-w-none sm:h-10 sm:w-5"
+            />
+            <span>Scroll</span>
+          </button>
+        </div>
+
+        {/* Ending section: "Part of a bigger picture" */}
+        <section
+          ref={endingRef}
+          id="ending"
+          aria-labelledby="editorial-ending-title"
+          className="mx-auto flex min-h-[75svh] w-full flex-col items-center justify-center py-16 sm:py-24"
+        >
+          <HandwritingDefs text={ENDING_COPY.paragraphs.join("")} />
+
+          <div className="flex w-full flex-col items-center text-center">
+            <h2
+              id="editorial-ending-title"
+              className="font-display text-3xl leading-tight sm:text-5xl"
+            >
+              {ENDING_COPY.title}
+            </h2>
+            <svg
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="mt-2 h-2 w-48 overflow-visible text-ink/75 sm:w-64"
+            >
+              <path
+                d="M1 6C45 3.5 115 6.5 199 4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+          </div>
+
+          <div
+            className="mx-auto mt-8 flex w-fit flex-col font-hand text-ink"
+            style={{
+              maxWidth: `min(${u(805.33)}, 100% - 32px)`,
+              fontSize: u(42),
+              lineHeight: u(56.45),
+            }}
+          >
+            {ENDING_PLAN.paragraphs.map((plan, idx) => (
+              <p
+                key={ENDING_COPY.paragraphs[idx]?.slice(0, 32) ?? idx}
+                className={endingVisible ? "handwritten" : "opacity-0"}
+                style={idx > 0 ? { marginTop: u(41.18) } : undefined}
+              >
+                <HandwrittenParagraph plan={plan} />
+              </p>
+            ))}
+          </div>
+        </section>
       </main>
       <footer className="pb-10 text-center font-hand text-2xl text-ink md:text-3xl">
         <span className="mr-[0.15em] font-sans text-[0.55em]">©</span>2026 The
@@ -72,7 +197,7 @@ function GroupHeading({
   return (
     <h2
       id={`group-${group.group}`}
-      className="bubble-in relative font-hand text-[1.05em] leading-none"
+      className="bubble-in relative font-hand text-[1.35em] leading-none lg:text-[1.05em]"
     >
       {group.heading}
       {/* Hand-drawn underline */}

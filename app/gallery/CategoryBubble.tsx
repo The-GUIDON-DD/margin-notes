@@ -21,7 +21,7 @@ export function CategoryBubble({ to, label, index }: CategoryBubbleProps) {
     >
       <Link
         to={to}
-        className="bubble group relative inline-flex items-center justify-center px-[1.2em] pt-[0.85em] pb-[0.75em] font-hand leading-none whitespace-nowrap uppercase sm:px-[1.6em]"
+        className="bubble group relative inline-flex items-center justify-center px-[1.15em] pt-[0.65em] pb-[0.58em] font-hand leading-none whitespace-nowrap uppercase sm:px-[1.4em] lg:px-[1.6em] lg:pt-[0.85em] lg:pb-[0.75em]"
         style={
           {
             "--tilt": `${tilt}deg`,
