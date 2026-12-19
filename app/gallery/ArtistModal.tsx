@@ -120,7 +120,7 @@ export function ArtistModal({
       className="artist-modal m-auto max-h-[84dvh] w-[min(920px,calc(100vw-28px))] overflow-visible border-0 bg-transparent p-0 text-ink sm:max-h-[90dvh]"
     >
       {doodle && activeDrawing && (
-        <div className="notebook-drop h-[min(84dvh,640px)] outline-none md:h-[min(560px,90dvh)]">
+        <div className="notebook-drop h-[min(84dvh,640px)] outline-none md:h-[min(600px,90dvh)]">
           <div className="notebook-sheet flex h-full flex-col">
             {/* Header sits cleanly on the first two 36px grid rows (72px) */}
             <div className="flex min-h-[72px] shrink-0 items-center justify-between gap-2 pr-3 pl-9 py-2 sm:gap-3 sm:pr-6 sm:pl-14">
@@ -186,7 +186,7 @@ export function ArtistModal({
                   </svg>
                 </div>
 
-                <div className="space-y-3 font-hand text-[1.3rem] leading-[1.32] text-ink sm:space-y-3.5 sm:text-[1.55rem] sm:leading-[1.35]">
+                <div className="space-y-3 font-hand text-[1.65rem] leading-[1.28] text-ink sm:space-y-3.5 sm:text-[1.95rem] sm:leading-[1.3]">
                   {profile ? (
                     profile.story.map((paragraph) => (
                       <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -206,7 +206,7 @@ export function ArtistModal({
                   <h2 className="font-display text-[1.4rem] leading-none sm:text-[1.65rem]">
                     Margin drawings
                   </h2>
-                  <span className="font-hand text-base text-ink/75 sm:text-lg">
+                  <span className="font-hand text-lg text-ink/75 sm:text-xl">
                     {artistDoodles.length}{" "}
                     {artistDoodles.length === 1 ? "sketch" : "sketches"}
                   </span>
@@ -331,7 +331,7 @@ export function ArtistModal({
                     </ul>
                   )}
 
-                  <p className="text-center font-hand text-lg leading-tight text-ink sm:text-xl">
+                  <p className="text-center font-hand text-xl leading-tight text-ink sm:text-2xl">
                     in {activeDrawing.subject}{" "}
                     <span className="text-ink/60">
                       · {CATEGORIES[activeDrawing.category]}

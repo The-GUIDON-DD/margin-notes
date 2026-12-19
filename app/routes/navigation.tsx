@@ -32,6 +32,10 @@ export default function Navigation() {
   const [endingVisible, setEndingVisible] = useState(false);
 
   useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
     const el = endingRef.current;
     if (!el || endingVisible) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -94,9 +98,17 @@ export default function Navigation() {
             ))}
           </div>
 
-          <a
-            href="#ending"
-            className="scroll-cue flex flex-col items-center gap-2.5 pt-4 font-hand text-3xl leading-none text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-4 sm:text-4xl"
+          <button
+            type="button"
+            onClick={() => {
+              const reduced = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+              ).matches;
+              endingRef.current?.scrollIntoView({
+                behavior: reduced ? "instant" : "smooth",
+              });
+            }}
+            className="scroll-cue flex cursor-pointer flex-col items-center gap-2.5 border-0 bg-transparent pt-4 font-hand text-3xl leading-none text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-4 sm:text-4xl"
           >
             <img
               src="/landing/scroll-arrow.svg"
@@ -104,7 +116,7 @@ export default function Navigation() {
               className="scroll-arrow h-10 w-5 max-w-none"
             />
             <span>Scroll</span>
-          </a>
+          </button>
         </div>
 
         {/* Ending section: "Part of a bigger picture" */}

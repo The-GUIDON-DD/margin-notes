@@ -54,12 +54,6 @@ body {
   color-scheme: light;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 /* ---------- Gallery category bubbles ---------- */
 
 .bubble {
