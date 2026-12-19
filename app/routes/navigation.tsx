@@ -62,11 +62,11 @@ export default function Navigation() {
     <>
       <main className="mx-auto w-full px-4 sm:px-8">
         {/* Initial screen: "by Doodle" & "by Subject" navigation + Scroll cue */}
-        <div className="flex min-h-[calc(100svh-5.5rem)] flex-col items-center justify-between pb-6 lg:pb-8">
+        <div className="flex min-h-[calc(100svh-5.5rem)] flex-col items-center justify-center gap-y-4 pb-6 lg:justify-between lg:pb-8">
           {/* Sizes are fluid and tuned against the 1440px wireframe: the two groups
               sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
-              scales with `em`. Stacked (< lg), sizes tighten so all buttons + Scroll fit above the fold. */}
-          <div className="mx-auto flex w-full flex-col items-center gap-y-[1.4em] pt-[clamp(1.25rem,4vw,2rem)] pb-4 text-[clamp(1.2rem,4.5vw,1.85rem)] lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:gap-y-[2.2em] lg:pt-[clamp(2.25rem,5.5vw,5.5rem)] lg:pb-10 lg:text-[min(2.5vw,2.75rem)]">
+              scales with `em`. Stacked (< lg), spacing stays snug so large bubbles + Scroll fit cleanly. */}
+          <div className="mx-auto flex w-full flex-col items-center gap-y-[1.3em] pt-[clamp(1.25rem,3.5vw,2rem)] pb-2 text-[clamp(1.45rem,5.1vw,1.95rem)] lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:gap-y-[2.2em] lg:pt-[clamp(2.25rem,5.5vw,5.5rem)] lg:pb-10 lg:text-[min(2.5vw,2.75rem)]">
             {categoryGroups.map((group, g) => (
               <section
                 key={group.group}
@@ -77,7 +77,7 @@ export default function Navigation() {
                   group={group}
                   accent={g === 0 ? "dashes" : "burst"}
                 />
-                <ul className="mt-[1em] flex w-fit max-w-full flex-col items-start gap-y-[0.42em] lg:mt-[1.4em] lg:gap-y-[0.55em]">
+                <ul className="mt-[0.95em] flex w-fit max-w-full flex-col items-start gap-y-[0.42em] lg:mt-[1.4em] lg:gap-y-[0.55em]">
                   {pairs(group.items).map((row) => (
                     <li
                       key={row[0].slug}
