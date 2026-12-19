@@ -146,7 +146,8 @@ body {
  * Narrower: it stops shrinking at 0.7–0.625 so text stays legible and the
  * collage crops at the sides instead.
  */
-.landing {
+.landing,
+#ending {
   --u: max(calc(100vw / 1440), min(calc(100vw / 600), 0.7px));
 }
 

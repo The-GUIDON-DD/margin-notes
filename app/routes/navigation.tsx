@@ -9,7 +9,9 @@ import {
   planHandwriting,
 } from "../landing/handwriting";
 
-const ENDING_PARAGRAPHS = ENDING_COPY.paragraphs.map((p) => breakLines(p, 84));
+const u = (n: number) => `calc(var(--u) * ${n})`;
+
+const ENDING_PARAGRAPHS = ENDING_COPY.paragraphs.map((p) => breakLines(p, 94));
 const ENDING_PLAN = planHandwriting(ENDING_PARAGRAPHS, {
   startMs: 150,
   pauseMs: 220,
@@ -110,7 +112,7 @@ export default function Navigation() {
           ref={endingRef}
           id="ending"
           aria-labelledby="editorial-ending-title"
-          className="mx-auto flex min-h-[75svh] max-w-[860px] flex-col items-center justify-center py-16 sm:py-24"
+          className="mx-auto flex min-h-[75svh] w-full flex-col items-center justify-center py-16 sm:py-24"
         >
           <HandwritingDefs text={ENDING_COPY.paragraphs.join("")} />
 
@@ -138,11 +140,19 @@ export default function Navigation() {
             </svg>
           </div>
 
-          <div className="mt-8 w-fit max-w-full space-y-6 font-hand text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.35] text-ink">
+          <div
+            className="mx-auto mt-8 flex w-fit flex-col font-hand text-ink"
+            style={{
+              maxWidth: `min(${u(805.33)}, 100% - 32px)`,
+              fontSize: u(42),
+              lineHeight: u(56.45),
+            }}
+          >
             {ENDING_PLAN.paragraphs.map((plan, idx) => (
               <p
                 key={ENDING_COPY.paragraphs[idx]?.slice(0, 32) ?? idx}
                 className={endingVisible ? "handwritten" : "opacity-0"}
+                style={idx > 0 ? { marginTop: u(41.18) } : undefined}
               >
                 <HandwrittenParagraph plan={plan} />
               </p>

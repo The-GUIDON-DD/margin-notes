@@ -61,11 +61,11 @@ export function Landing() {
 /* -------------------------------------------------------------------------- */
 
 const introText: CSSProperties = {
-  fontSize: `max(21px, ${u(34)})`,
-  lineHeight: `max(29px, ${u(46)})`,
+  fontSize: u(42),
+  lineHeight: u(56.45),
 };
 
-const INTRO_PARAGRAPHS = INTRO_COPY.paragraphs.map((p) => breakLines(p));
+const INTRO_PARAGRAPHS = INTRO_COPY.paragraphs.map((p) => breakLines(p, 94));
 const INTRO_PLAN = planHandwriting(INTRO_PARAGRAPHS, {
   startMs: 250,
   pauseMs: 220,
@@ -86,7 +86,7 @@ function Intro() {
     >
       <div
         className="mx-auto flex w-fit flex-col"
-        style={{ maxWidth: `min(${u(860)}, 100% - 32px)` }}
+        style={{ maxWidth: `min(${u(805.33)}, 100% - 32px)` }}
       >
         <HandwritingDefs text={INTRO_COPY.paragraphs.join("")} />
 
@@ -96,7 +96,7 @@ function Intro() {
 
         <p
           className="handwritten"
-          style={{ ...introText, marginTop: `max(20px, ${u(32)})` }}
+          style={{ ...introText, marginTop: u(41.18) }}
         >
           <HandwrittenParagraph plan={INTRO_PLAN.paragraphs[1]} />
         </p>
@@ -105,8 +105,8 @@ function Intro() {
           className="ink-in relative self-end pb-1.5"
           style={{
             ...fadeInAfterWriting(150),
-            marginTop: `max(18px, ${u(24)})`,
-            fontSize: `max(24px, ${u(38)})`,
+            marginTop: u(22.11),
+            fontSize: u(42),
             lineHeight: 1.1,
           }}
         >
@@ -124,7 +124,7 @@ function Intro() {
         className="scroll-cue ink-in relative block"
         style={{
           ...fadeInAfterWriting(550),
-          marginTop: `max(40px, ${u(76)})`,
+          marginTop: `max(40px, ${u(72)})`,
           width: u(58),
           height: u(101),
         }}
