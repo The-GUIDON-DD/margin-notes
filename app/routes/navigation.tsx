@@ -62,11 +62,11 @@ export default function Navigation() {
     <>
       <main className="mx-auto w-full px-4 sm:px-8">
         {/* Initial screen: "by Doodle" & "by Subject" navigation + Scroll cue */}
-        <div className="flex min-h-[calc(100svh-5.5rem)] flex-col items-center justify-between pb-8">
+        <div className="flex min-h-[calc(100svh-5.5rem)] flex-col items-center justify-between pb-6 lg:pb-8">
           {/* Sizes are fluid and tuned against the 1440px wireframe: the two groups
               sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
-              scales with `em`. Stacked (< lg), the text scales with the phone width. */}
-          <div className="mx-auto flex w-full flex-col items-center gap-y-[2.2em] pt-[clamp(2.25rem,5.5vw,5.5rem)] pb-10 text-[clamp(1.5rem,5.4vw,2rem)] lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:text-[min(2.5vw,2.75rem)]">
+              scales with `em`. Stacked (< lg), sizes tighten so all buttons + Scroll fit above the fold. */}
+          <div className="mx-auto flex w-full flex-col items-center gap-y-[1.4em] pt-[clamp(1.25rem,4vw,2rem)] pb-4 text-[clamp(1.2rem,4.5vw,1.85rem)] lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:gap-y-[2.2em] lg:pt-[clamp(2.25rem,5.5vw,5.5rem)] lg:pb-10 lg:text-[min(2.5vw,2.75rem)]">
             {categoryGroups.map((group, g) => (
               <section
                 key={group.group}
@@ -77,11 +77,11 @@ export default function Navigation() {
                   group={group}
                   accent={g === 0 ? "dashes" : "burst"}
                 />
-                <ul className="mt-[1.4em] flex w-fit max-w-full flex-col items-start gap-y-[0.55em]">
+                <ul className="mt-[1em] flex w-fit max-w-full flex-col items-start gap-y-[0.42em] lg:mt-[1.4em] lg:gap-y-[0.55em]">
                   {pairs(group.items).map((row) => (
                     <li
                       key={row[0].slug}
-                      className="flex flex-wrap items-center gap-x-[0.6em] gap-y-[0.55em]"
+                      className="flex flex-wrap items-center gap-x-[0.5em] gap-y-[0.42em] lg:gap-x-[0.6em] lg:gap-y-[0.55em]"
                     >
                       {row.map((item) => (
                         <CategoryBubble
@@ -108,12 +108,12 @@ export default function Navigation() {
                 behavior: reduced ? "instant" : "smooth",
               });
             }}
-            className="scroll-cue flex cursor-pointer flex-col items-center gap-2.5 border-0 bg-transparent pt-4 font-hand text-3xl leading-none text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-4 sm:text-4xl"
+            className="scroll-cue flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent pt-2 font-hand text-2xl leading-none text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-4 sm:gap-2.5 sm:pt-4 sm:text-4xl"
           >
             <img
               src="/landing/scroll-arrow.svg"
               alt=""
-              className="scroll-arrow h-10 w-5 max-w-none"
+              className="scroll-arrow h-7 w-4 max-w-none sm:h-10 sm:w-5"
             />
             <span>Scroll</span>
           </button>
