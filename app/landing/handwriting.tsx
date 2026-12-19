@@ -21,10 +21,10 @@ import {
  * (~2 strokes per letter); PEN_SPEED (font units/ms) only slows long strokes.
  * Current values write the intro in about 5.5s.
  */
-export const PEN_SPEED = 45;
-const MIN_STROKE_MS = 8;
+export const PEN_SPEED = 95;
+const MIN_STROKE_MS = 5;
 const PEN_LIFT_MS = 0;
-const WORD_GAP_MS = 10;
+const WORD_GAP_MS = 6;
 
 type PlannedStroke = { id: string; startMs: number; durationMs: number };
 type PlannedGlyph = {

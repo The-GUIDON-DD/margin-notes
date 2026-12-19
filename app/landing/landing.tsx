@@ -4,6 +4,11 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { INTRO_COPY } from "../gallery/editorial";
 import { arrowRight, type Doodle, doodles } from "./doodles";
+import {
+  HandwritingDefs,
+  HandwrittenParagraph,
+  planHandwriting,
+} from "./handwriting";
 
 /** Design pixels → responsive length (see `--u` in app.css). */
 const u = (n: number) => `calc(var(--u) * ${n})`;
@@ -59,8 +64,30 @@ const introText: CSSProperties = {
   lineHeight: `max(29px, ${u(46)})`,
 };
 
-const fadeInAt = (ms: number) =>
-  ({ "--ink-delay": `${ms}ms` }) as CSSProperties;
+function breakLines(text: string, maxChars = 84): string[] {
+  const lines: string[] = [];
+  let current = "";
+  for (const word of text.split(" ")) {
+    const next = current ? `${current} ${word}` : word;
+    if (current && next.length > maxChars) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+const INTRO_PARAGRAPHS = INTRO_COPY.paragraphs.map((p) => breakLines(p));
+const INTRO_PLAN = planHandwriting(INTRO_PARAGRAPHS, {
+  startMs: 250,
+  pauseMs: 220,
+});
+
+const fadeInAfterWriting = (extraMs: number) =>
+  ({ "--ink-delay": `${INTRO_PLAN.endMs + extraMs}ms` }) as CSSProperties;
 
 function Intro() {
   return (
@@ -76,25 +103,23 @@ function Intro() {
         className="flex flex-col"
         style={{ width: `min(${u(860)}, 100% - 32px)` }}
       >
-        <p className="ink-in" style={{ ...introText, ...fadeInAt(150) }}>
-          {INTRO_COPY.paragraphs[0]}
+        <HandwritingDefs text={INTRO_COPY.paragraphs.join("")} />
+
+        <p className="handwritten" style={introText}>
+          <HandwrittenParagraph plan={INTRO_PLAN.paragraphs[0]} />
         </p>
 
         <p
-          className="ink-in"
-          style={{
-            ...introText,
-            ...fadeInAt(850),
-            marginTop: `max(20px, ${u(32)})`,
-          }}
+          className="handwritten"
+          style={{ ...introText, marginTop: `max(20px, ${u(32)})` }}
         >
-          {INTRO_COPY.paragraphs[1]}
+          <HandwrittenParagraph plan={INTRO_PLAN.paragraphs[1]} />
         </p>
 
         <p
           className="ink-in relative self-end pb-1.5"
           style={{
-            ...fadeInAt(1500),
+            ...fadeInAfterWriting(150),
             marginTop: `max(18px, ${u(24)})`,
             fontSize: `max(24px, ${u(38)})`,
             lineHeight: 1.1,
@@ -113,7 +138,7 @@ function Intro() {
         href="#doodles"
         className="scroll-cue ink-in relative block"
         style={{
-          ...fadeInAt(1900),
+          ...fadeInAfterWriting(550),
           marginTop: `max(40px, ${u(76)})`,
           width: u(58),
           height: u(101),
