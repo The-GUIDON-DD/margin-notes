@@ -73,6 +73,23 @@ export function ArtistModal({
   }, [doodle]);
 
   const activeDrawing = selected ?? doodle;
+
+  // Auto-advance the artist's drawings showcase every 3 seconds when multiple exist.
+  useEffect(() => {
+    if (!doodle || !activeDrawing || artistDoodles.length <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const currentIndex = artistDoodles.findIndex(
+      (item) => item.id === activeDrawing.id,
+    );
+    const nextIndex = (currentIndex + 1) % artistDoodles.length;
+    const timer = window.setTimeout(() => {
+      setSelected(artistDoodles[nextIndex]);
+    }, 3000);
+
+    return () => window.clearTimeout(timer);
+  }, [doodle, activeDrawing, artistDoodles]);
+
   const profile = doodle ? ARTISTS[doodle.artist] : undefined;
   const displayName = profile?.name ?? (doodle ? titleCase(doodle.artist) : "");
 
@@ -96,8 +113,8 @@ export function ArtistModal({
       {doodle && activeDrawing && (
         <div className="artist-modal__surface flex max-h-[90dvh] flex-col">
           {/* Header bar */}
-          <div className="flex items-start justify-between gap-4 border-b-2 border-ink/15 px-5 py-4 sm:px-8 sm:py-5">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+          <div className="flex items-center justify-between gap-4 border-b-2 border-ink/15 px-5 py-4 sm:px-8 sm:py-5">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
               <h1
                 id={titleId}
                 className="font-display text-3xl leading-none sm:text-4xl"
@@ -105,7 +122,7 @@ export function ArtistModal({
                 {displayName}
               </h1>
               {profile?.affiliation && (
-                <span className="inline-block -rotate-1 rounded-full border-[1.5px] border-ink bg-[#fdf2c0] px-3 py-0.5 font-hand text-xl leading-none">
+                <span className="inline-flex items-center rounded-full border-2 border-ink bg-[#fdf2c0] px-3.5 py-1 font-sans text-sm font-semibold tracking-wide leading-none sm:text-base">
                   {profile.affiliation}
                 </span>
               )}
@@ -136,7 +153,7 @@ export function ArtistModal({
             {/* Artist story */}
             <section aria-label="Artist story" className="flex flex-col gap-4">
               <div>
-                <h2 className="inline-block font-hand text-2xl leading-none sm:text-[1.75rem]">
+                <h2 className="inline-block font-display text-2xl leading-none sm:text-[1.65rem]">
                   Behind the margins
                 </h2>
                 <svg
@@ -173,7 +190,7 @@ export function ArtistModal({
               className="flex flex-col gap-3.5"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <h2 className="font-hand text-2xl leading-none sm:text-[1.75rem]">
+                <h2 className="font-display text-2xl leading-none sm:text-[1.65rem]">
                   Margin drawings
                 </h2>
                 <span className="font-hand text-lg text-ink/75">

@@ -55,10 +55,10 @@ export function GalleryPage({ page }: { page: GalleryPageData }) {
           <div className="mt-6 flex justify-end">
             <Link
               to="/navigation"
-              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-5 py-1.5 font-hand text-2xl leading-none uppercase transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
+              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-white px-5 py-2 font-sans text-sm font-semibold uppercase tracking-wider transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 sm:text-base"
             >
               <span>Explore more margins</span>
-              <span aria-hidden="true" className="text-lg">
+              <span aria-hidden="true" className="text-base">
                 →
               </span>
             </Link>
