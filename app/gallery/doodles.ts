@@ -64,8 +64,8 @@ const crop = (left: number, top: number, width: number, height: number) => ({
 
 const INGRID = "INGRID ONG";
 const ONGTAO = "S ONGTAO";
-const JUNE = "JUNE ACERON";
-const JULIA = "JULIA MHITHAWI";
+const JUNE = "JUNIPER ACERON";
+const JULIA = "JULIA AL MHITHAWI";
 const ENRICO = "ENRICO CRUEL";
 const LIZ = "LIZ SWA";
 

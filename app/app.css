@@ -431,6 +431,17 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+}
+
+.note-card__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   outline: none;
 }
 
@@ -480,20 +491,18 @@ body {
 }
 
 .note-card:hover .note-card__band,
-.note-card:focus-visible .note-card__band,
-.note-card:focus .note-card__band {
+.note-card:focus-within .note-card__band {
   opacity: var(--band-opacity);
 }
 
 .note-card:hover .note-card__credit,
-.note-card:focus-visible .note-card__credit,
-.note-card:focus .note-card__credit {
+.note-card:focus-within .note-card__credit {
   opacity: 1;
 }
 
-.note-card:focus-visible {
+.note-card__trigger:focus-visible {
   outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -501,4 +510,24 @@ body {
   .note-card__credit {
     transition: opacity 300ms ease-out;
   }
+}
+
+/* Artist blurb modal -------------------------------------------------------- */
+
+dialog.artist-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.artist-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(39 38 38 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.artist-modal__surface {
+  background-image:
+    linear-gradient(to right, rgb(189 193 205 / 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(189 193 205 / 0.22) 1px, transparent 1px);
+  background-size: 36px 36px;
 }

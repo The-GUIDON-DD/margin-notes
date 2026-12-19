@@ -2,12 +2,8 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
+import { INTRO_COPY } from "../gallery/editorial";
 import { arrowRight, type Doodle, doodles } from "./doodles";
-import {
-  HandwritingDefs,
-  HandwrittenParagraph,
-  planHandwriting,
-} from "./handwriting";
 
 /** Design pixels → responsive length (see `--u` in app.css). */
 const u = (n: number) => `calc(var(--u) * ${n})`;
@@ -55,32 +51,16 @@ export function Landing() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Intro (Figma: intro pt.1, intro pt.2, TGD, scroll)                          */
+/* Intro (editorial copy, byline, scroll cue)                                 */
 /* -------------------------------------------------------------------------- */
 
 const introText: CSSProperties = {
-  fontSize: u(42),
-  lineHeight: u(56.45),
+  fontSize: `max(21px, ${u(34)})`,
+  lineHeight: `max(29px, ${u(46)})`,
 };
 
-/** Intro copy, one entry per Figma text-path line. */
-const INTRO_PT1 = [
-  "somewhere between the formulas and the deadlines, there's always a little drawing. an eye, a",
-  "dragon, your seatmate mid-lecture. nobody asked for it, and it was never meant to be seen.",
-];
-const INTRO_PT2 = [
-  "notebooks get tossed or shoved into drawers, and the margins go with them. here are some we",
-  "found. take a look around, then add one of your own.",
-];
-
-/* One pen writes both paragraphs in order (speed: PEN_SPEED in handwriting.tsx). */
-const INTRO_PLAN = planHandwriting([INTRO_PT1, INTRO_PT2], {
-  startMs: 300,
-  pauseMs: 250,
-});
-
-const fadeInAfterWriting = (extraMs: number) =>
-  ({ "--ink-delay": `${INTRO_PLAN.endMs + extraMs}ms` }) as CSSProperties;
+const fadeInAt = (ms: number) =>
+  ({ "--ink-delay": `${ms}ms` }) as CSSProperties;
 
 function Intro() {
   return (
@@ -88,56 +68,43 @@ function Intro() {
       className="flex flex-col items-center justify-center font-hand"
       style={{
         minHeight: `max(100svh, ${u(952)})`,
-        paddingTop: `max(48px, ${u(96)})`,
-        paddingBottom: `max(48px, ${u(96)})`,
+        paddingTop: `max(48px, ${u(72)})`,
+        paddingBottom: `max(48px, ${u(72)})`,
       }}
     >
       <div
         className="flex flex-col"
-        style={{ width: `min(${u(805.33)}, 100% - 32px)` }}
+        style={{ width: `min(${u(860)}, 100% - 32px)` }}
       >
-        <HandwritingDefs text={[...INTRO_PT1, ...INTRO_PT2].join("")} />
-
-        <p
-          className="handwritten"
-          style={{ ...introText, maxWidth: u(784.23) }}
-        >
-          <HandwrittenParagraph plan={INTRO_PLAN.paragraphs[0]} />
+        <p className="ink-in" style={{ ...introText, ...fadeInAt(150) }}>
+          {INTRO_COPY.paragraphs[0]}
         </p>
 
         <p
-          className="handwritten"
-          style={{ ...introText, marginTop: u(41.18), marginLeft: u(2) }}
-        >
-          <HandwrittenParagraph plan={INTRO_PLAN.paragraphs[1]} />
-        </p>
-
-        <p
-          className="ink-in relative self-end"
+          className="ink-in"
           style={{
-            ...fadeInAfterWriting(150),
-            marginTop: u(22.11),
-            marginRight: u(2.62),
-            width: u(99.71),
-            height: u(45),
+            ...introText,
+            ...fadeInAt(850),
+            marginTop: `max(20px, ${u(32)})`,
           }}
         >
-          <span
-            className="absolute inset-y-0 left-0 whitespace-nowrap text-right"
-            style={{ right: "5.73%", fontSize: u(42) }}
-          >
-            The Guidon
-          </span>
+          {INTRO_COPY.paragraphs[1]}
+        </p>
+
+        <p
+          className="ink-in relative self-end pb-1.5"
+          style={{
+            ...fadeInAt(1500),
+            marginTop: `max(18px, ${u(24)})`,
+            fontSize: `max(24px, ${u(38)})`,
+            lineHeight: 1.1,
+          }}
+        >
+          <span className="whitespace-nowrap">{INTRO_COPY.byline}</span>
           <img
             src="/landing/guidon-underline.svg"
             alt=""
-            className="absolute max-w-none"
-            style={{
-              left: u(2.76),
-              top: u(42.46),
-              width: u(97.95),
-              height: u(3.42),
-            }}
+            className="pointer-events-none absolute right-0 bottom-0 left-0 h-[3px] w-full max-w-none"
           />
         </p>
       </div>
@@ -146,8 +113,8 @@ function Intro() {
         href="#doodles"
         className="scroll-cue ink-in relative block"
         style={{
-          ...fadeInAfterWriting(650),
-          marginTop: u(155),
+          ...fadeInAt(1900),
+          marginTop: `max(40px, ${u(76)})`,
           width: u(58),
           height: u(101),
         }}
