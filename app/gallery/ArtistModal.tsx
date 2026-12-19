@@ -112,8 +112,8 @@ export function ArtistModal({
     >
       {doodle && activeDrawing && (
         <div className="notebook-drop max-h-[90dvh]">
-          <div className="notebook-sheet flex max-h-[90dvh] flex-col pt-3 pb-3">
-            {/* Accessible close control for screen-reader & keyboard users without cluttering the torn page */}
+          <div className="notebook-sheet flex max-h-[90dvh] flex-col">
+            {/* Accessible close control for screen-reader & keyboard users without cluttering the refill sheet */}
             <button
               type="button"
               onClick={handleClose}
@@ -123,7 +123,7 @@ export function ArtistModal({
             </button>
 
             {/* Header bar */}
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-ink/15 pr-5 pl-14 pt-4 pb-3.5 sm:pr-8 sm:pl-20 sm:pt-5 sm:pb-4">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-ink/15 pr-5 pl-12 pt-5 pb-3.5 sm:pr-8 sm:pl-14 sm:pt-6 sm:pb-4">
               <h1
                 id={titleId}
                 className="font-display text-3xl leading-none sm:text-4xl"
@@ -138,11 +138,11 @@ export function ArtistModal({
             </div>
 
             {/* Scrollable notebook page body */}
-            <div className="grid gap-6 overflow-y-auto pr-5 pl-14 py-5 sm:pr-8 sm:pl-20 sm:py-6 md:grid-cols-[1.05fr_1fr] md:gap-8">
+            <div className="grid gap-6 overflow-y-auto pr-5 pl-12 py-5 sm:pr-8 sm:pl-14 sm:py-6 md:grid-cols-[1.05fr_1fr] md:gap-8">
               {/* Artist story */}
               <section
                 aria-label="Artist story"
-                className="flex flex-col gap-4"
+                className="flex min-w-0 flex-col gap-4"
               >
                 <div>
                   <h2 className="inline-block font-display text-2xl leading-none sm:text-[1.65rem]">
@@ -165,7 +165,7 @@ export function ArtistModal({
                   </svg>
                 </div>
 
-                <div className="space-y-3.5 font-sans text-[15px] leading-[1.7] text-ink/90">
+                <div className="space-y-3.5 font-hand text-[1.4rem] leading-[1.32] text-ink sm:text-[1.55rem] sm:leading-[1.35]">
                   {profile ? (
                     profile.story.map((paragraph) => (
                       <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -179,7 +179,7 @@ export function ArtistModal({
               {/* Artist's gallery of drawings */}
               <section
                 aria-label="Gallery of drawings"
-                className="flex flex-col gap-3.5"
+                className="flex min-w-0 flex-col gap-3.5"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="font-display text-2xl leading-none sm:text-[1.65rem]">

@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router";
 import { INTRO_COPY } from "../gallery/editorial";
 import { arrowRight, type Doodle, doodles } from "./doodles";
 import {
+  breakLines,
   HandwritingDefs,
   HandwrittenParagraph,
   planHandwriting,
@@ -63,22 +64,6 @@ const introText: CSSProperties = {
   fontSize: `max(21px, ${u(34)})`,
   lineHeight: `max(29px, ${u(46)})`,
 };
-
-function breakLines(text: string, maxChars = 84): string[] {
-  const lines: string[] = [];
-  let current = "";
-  for (const word of text.split(" ")) {
-    const next = current ? `${current} ${word}` : word;
-    if (current && next.length > maxChars) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = next;
-    }
-  }
-  if (current) lines.push(current);
-  return lines;
-}
 
 const INTRO_PARAGRAPHS = INTRO_COPY.paragraphs.map((p) => breakLines(p));
 const INTRO_PLAN = planHandwriting(INTRO_PARAGRAPHS, {

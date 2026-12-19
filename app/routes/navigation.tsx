@@ -1,6 +1,19 @@
+import { useEffect, useRef, useState } from "react";
 import { CategoryBubble } from "../gallery/CategoryBubble";
 import { type CategoryGroup, categoryGroups } from "../gallery/categories";
 import { ENDING_COPY } from "../gallery/editorial";
+import {
+  breakLines,
+  HandwritingDefs,
+  HandwrittenParagraph,
+  planHandwriting,
+} from "../landing/handwriting";
+
+const ENDING_PARAGRAPHS = ENDING_COPY.paragraphs.map((p) => breakLines(p, 84));
+const ENDING_PLAN = planHandwriting(ENDING_PARAGRAPHS, {
+  startMs: 150,
+  pauseMs: 220,
+});
 
 export function meta() {
   return [
@@ -13,6 +26,30 @@ export function meta() {
 }
 
 export default function Navigation() {
+  const endingRef = useRef<HTMLElement>(null);
+  const [endingVisible, setEndingVisible] = useState(false);
+
+  useEffect(() => {
+    const el = endingRef.current;
+    if (!el || endingVisible) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setEndingVisible(true);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setEndingVisible(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [endingVisible]);
+
   let index = 0;
 
   return (
@@ -70,10 +107,13 @@ export default function Navigation() {
 
         {/* Ending section: "Part of a bigger picture" */}
         <section
+          ref={endingRef}
           id="ending"
           aria-labelledby="editorial-ending-title"
-          className="mx-auto flex min-h-[75svh] max-w-2xl flex-col items-center justify-center py-16 sm:py-24"
+          className="mx-auto flex min-h-[75svh] max-w-[860px] flex-col items-center justify-center py-16 sm:py-24"
         >
+          <HandwritingDefs text={ENDING_COPY.paragraphs.join("")} />
+
           <div className="flex w-full flex-col items-center text-center">
             <h2
               id="editorial-ending-title"
@@ -98,9 +138,14 @@ export default function Navigation() {
             </svg>
           </div>
 
-          <div className="mt-8 space-y-5 font-sans text-base leading-[1.8] text-ink/90 sm:text-lg">
-            {ENDING_COPY.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          <div className="mt-8 w-full space-y-6 font-hand text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.35] text-ink">
+            {ENDING_PLAN.paragraphs.map((plan, idx) => (
+              <p
+                key={ENDING_COPY.paragraphs[idx]?.slice(0, 32) ?? idx}
+                className={endingVisible ? "handwritten" : "opacity-0"}
+              >
+                <HandwrittenParagraph plan={plan} />
+              </p>
             ))}
           </div>
         </section>

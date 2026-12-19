@@ -41,6 +41,22 @@ export type PlannedParagraph = {
 const glyphId = (char: string) => `hw-${char.codePointAt(0)}`;
 const strokeId = (char: string, k: number) => `${glyphId(char)}-${k}`;
 
+export function breakLines(text: string, maxChars = 84): string[] {
+  const lines: string[] = [];
+  let current = "";
+  for (const word of text.split(" ")) {
+    const next = current ? `${current} ${word}` : word;
+    if (current && next.length > maxChars) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
 /**
  * Lays out paragraphs (each a list of lines) on one shared timeline.
  * `pauseMs` is added between paragraphs. Pure, so it runs once at module load.
