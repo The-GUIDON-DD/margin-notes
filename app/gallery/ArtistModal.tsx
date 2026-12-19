@@ -142,7 +142,7 @@ export function ArtistModal({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close modal"
-                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink/55 transition-colors hover:bg-ink/8 hover:text-ink focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 sm:size-10"
+                className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-[#fdf2c0] text-ink transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 sm:size-10 sm:border-2"
               >
                 <svg
                   viewBox="0 0 20 20"
