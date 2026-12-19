@@ -74,21 +74,29 @@ export function ArtistModal({
 
   const activeDrawing = selected ?? doodle;
 
+  const currentIndex = useMemo(() => {
+    if (!activeDrawing || artistDoodles.length === 0) return 0;
+    const idx = artistDoodles.findIndex((item) => item.id === activeDrawing.id);
+    return Math.max(idx, 0);
+  }, [activeDrawing, artistDoodles]);
+
+  const goTo = (index: number) => {
+    if (artistDoodles.length === 0) return;
+    const wrapped = (index + artistDoodles.length) % artistDoodles.length;
+    setSelected(artistDoodles[wrapped]);
+  };
+
   // Auto-advance the artist's drawings showcase every 3 seconds when multiple exist.
   useEffect(() => {
-    if (!doodle || !activeDrawing || artistDoodles.length <= 1) return;
+    if (!doodle || artistDoodles.length <= 1) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const currentIndex = artistDoodles.findIndex(
-      (item) => item.id === activeDrawing.id,
-    );
-    const nextIndex = (currentIndex + 1) % artistDoodles.length;
     const timer = window.setTimeout(() => {
-      setSelected(artistDoodles[nextIndex]);
+      setSelected(artistDoodles[(currentIndex + 1) % artistDoodles.length]);
     }, 3000);
 
     return () => window.clearTimeout(timer);
-  }, [doodle, activeDrawing, artistDoodles]);
+  }, [doodle, currentIndex, artistDoodles]);
 
   const profile = doodle ? ARTISTS[doodle.artist] : undefined;
   const displayName = profile?.name ?? (doodle ? titleCase(doodle.artist) : "");
@@ -108,25 +116,28 @@ export function ArtistModal({
       aria-labelledby={titleId}
       onClose={handleClose}
       {...({ closedby: "any" } as Record<string, string>)}
-      className="artist-modal m-auto max-h-[90dvh] w-[min(960px,calc(100vw-24px))] overflow-visible border-0 bg-transparent p-0 text-ink"
+      className="artist-modal m-auto max-h-[90dvh] w-[min(920px,calc(100vw-24px))] overflow-visible border-0 bg-transparent p-0 text-ink"
     >
       {doodle && activeDrawing && (
-        <div className="notebook-drop max-h-[90dvh]">
-          <div className="notebook-sheet flex max-h-[90dvh] flex-col">
-            {/* Accessible close control for screen-reader & keyboard users without cluttering the refill sheet */}
+        <div
+          // Focus container on open so showModal() doesn't focus/reveal a sr-only button on pointer click.
+          tabIndex={-1}
+          className="notebook-drop max-h-[90dvh] outline-none md:h-[min(560px,90dvh)]"
+        >
+          <div className="notebook-sheet flex max-h-[90dvh] flex-col md:h-full">
             <button
               type="button"
               onClick={handleClose}
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:rounded-full focus:border-2 focus:border-ink focus:bg-[#fdf2c0] focus:px-4 focus:py-1.5 focus:font-sans focus:text-sm focus:font-semibold"
+              className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:right-4 focus-visible:z-50 focus-visible:rounded-full focus-visible:border-2 focus-visible:border-ink focus-visible:bg-[#fdf2c0] focus-visible:px-4 focus-visible:py-1.5 focus-visible:font-sans focus-visible:text-sm focus-visible:font-semibold"
             >
               Close artist story
             </button>
 
-            {/* Header bar */}
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-ink/15 pr-5 pl-12 pt-5 pb-3.5 sm:pr-8 sm:pl-14 sm:pt-6 sm:pb-4">
+            {/* Header aligns directly on the second 36px grid line (72px) */}
+            <div className="flex min-h-[72px] shrink-0 flex-wrap items-center gap-x-3.5 gap-y-2 pr-5 pl-12 py-2 sm:pr-8 sm:pl-14">
               <h1
                 id={titleId}
-                className="font-display text-3xl leading-none sm:text-4xl"
+                className="font-display text-2xl leading-none sm:text-4xl"
               >
                 {displayName}
               </h1>
@@ -137,12 +148,12 @@ export function ArtistModal({
               )}
             </div>
 
-            {/* Scrollable notebook page body */}
-            <div className="grid gap-6 overflow-y-auto pr-5 pl-12 py-5 sm:pr-8 sm:pl-14 sm:py-6 md:grid-cols-[1.05fr_1fr] md:gap-8">
+            {/* Notebook page body */}
+            <div className="grid min-h-0 flex-1 gap-6 overflow-y-auto pr-5 pl-12 pt-4 pb-6 sm:pr-8 sm:pl-14 sm:pt-5 md:grid-cols-[1.05fr_1fr] md:gap-8">
               {/* Artist story */}
               <section
                 aria-label="Artist story"
-                className="flex min-w-0 flex-col gap-4"
+                className="flex min-w-0 flex-col gap-3.5"
               >
                 <div>
                   <h2 className="inline-block font-display text-2xl leading-none sm:text-[1.65rem]">
@@ -176,10 +187,10 @@ export function ArtistModal({
                 </div>
               </section>
 
-              {/* Artist's gallery of drawings */}
+              {/* Artist's gallery carousel (fixed stage size) */}
               <section
                 aria-label="Gallery of drawings"
-                className="flex min-w-0 flex-col gap-3.5"
+                className="flex min-w-0 flex-col gap-3"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="font-display text-2xl leading-none sm:text-[1.65rem]">
@@ -191,62 +202,113 @@ export function ArtistModal({
                   </span>
                 </div>
 
-                {/* Active drawing showcase */}
-                <div className="flex flex-col items-center rounded-xl border-[1.5px] border-ink/20 bg-white/85 p-3 shadow-xs">
+                {/* Fixed-size drawing stage */}
+                <div className="relative flex h-[270px] w-full items-center justify-center rounded-xl border-[1.5px] border-ink/20 bg-white/85 px-11 py-3 shadow-xs sm:h-[330px]">
+                  {artistDoodles.length > 1 && (
+                    <span
+                      aria-live="polite"
+                      className="absolute top-2.5 right-2.5 z-10 rounded-full border border-ink/80 bg-[#fdf2c0] px-2.5 py-0.5 font-sans text-xs leading-none font-semibold tabular-nums text-ink"
+                    >
+                      {currentIndex + 1} / {artistDoodles.length}
+                    </span>
+                  )}
+
+                  {artistDoodles.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => goTo(currentIndex - 1)}
+                      aria-label="Previous drawing"
+                      className="absolute top-1/2 left-2.5 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-paper/95 text-ink shadow-xs transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
+                    >
+                      <svg
+                        viewBox="0 0 20 20"
+                        className="size-4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12.5 5.5L7.5 10l5 4.5" />
+                      </svg>
+                    </button>
+                  )}
+
                   <div
-                    className="relative max-h-[38dvh] w-full overflow-hidden rounded-lg border border-ink/15 bg-paper"
-                    style={{
-                      aspectRatio: String(activeDrawing.aspect),
-                      maxWidth: `calc(38dvh * ${activeDrawing.aspect})`,
-                    }}
+                    className="relative flex size-full items-center justify-center"
+                    style={{ containerType: "size" }}
                   >
-                    <DoodlePhoto doodle={activeDrawing} loading="eager" />
+                    <div
+                      className="relative overflow-hidden rounded-lg border border-ink/15 bg-paper"
+                      style={{
+                        aspectRatio: String(activeDrawing.aspect),
+                        width: `min(100cqw, calc(100cqh * ${activeDrawing.aspect}))`,
+                        height: `min(100cqh, calc(100cqw / ${activeDrawing.aspect}))`,
+                      }}
+                    >
+                      <DoodlePhoto doodle={activeDrawing} loading="eager" />
+                    </div>
                   </div>
-                  <p className="mt-2.5 text-center font-hand text-xl leading-tight text-ink">
+
+                  {artistDoodles.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => goTo(currentIndex + 1)}
+                      aria-label="Next drawing"
+                      className="absolute top-1/2 right-2.5 z-10 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-paper/95 text-ink shadow-xs transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
+                    >
+                      <svg
+                        viewBox="0 0 20 20"
+                        className="size-4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7.5 5.5L12.5 10l-5 4.5" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+
+                {/* Slide indicator dots + subject metadata */}
+                <div className="flex flex-col items-center gap-2">
+                  {artistDoodles.length > 1 && (
+                    <ul
+                      aria-label={`Choose drawing by ${displayName}`}
+                      className="flex flex-wrap items-center justify-center gap-1.5"
+                    >
+                      {artistDoodles.map((item, idx) => {
+                        const isSelected = idx === currentIndex;
+                        return (
+                          <li key={item.id} className="flex">
+                            <button
+                              type="button"
+                              aria-pressed={isSelected}
+                              aria-label={`Drawing ${idx + 1} of ${artistDoodles.length}: ${item.subject}`}
+                              onClick={() => goTo(idx)}
+                              className={`cursor-pointer rounded-full border border-ink transition-all focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 ${
+                                isSelected
+                                  ? "h-2.5 w-5 bg-ink"
+                                  : "size-2 bg-paper hover:bg-[#fdf2c0]"
+                              }`}
+                            />
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+
+                  <p className="text-center font-hand text-xl leading-tight text-ink">
                     in {activeDrawing.subject}{" "}
                     <span className="text-ink/60">
                       · {CATEGORIES[activeDrawing.category]}
                     </span>
                   </p>
                 </div>
-
-                {/* Thumbnail switcher when the artist has multiple drawings */}
-                {artistDoodles.length > 1 && (
-                  <ul
-                    aria-label={`All drawings by ${displayName}`}
-                    className="grid grid-cols-3 gap-2.5 sm:grid-cols-4"
-                  >
-                    {artistDoodles.map((item) => {
-                      const isSelected = item.id === activeDrawing.id;
-                      return (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            onClick={() => setSelected(item)}
-                            aria-pressed={isSelected}
-                            aria-label={`${item.subject} (${CATEGORIES[item.category]})`}
-                            className={`group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border-[1.5px] p-1.5 transition-all focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 ${
-                              isSelected
-                                ? "border-ink bg-[#fdf2c0] shadow-xs"
-                                : "border-ink/20 bg-white/85 hover:border-ink/60"
-                            }`}
-                          >
-                            <div
-                              className="relative overflow-hidden rounded"
-                              style={{
-                                aspectRatio: String(item.aspect),
-                                width: item.aspect >= 1 ? "100%" : "auto",
-                                height: item.aspect >= 1 ? "auto" : "100%",
-                              }}
-                            >
-                              <DoodlePhoto doodle={item} />
-                            </div>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
               </section>
             </div>
           </div>
