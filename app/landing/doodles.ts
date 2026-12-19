@@ -33,9 +33,12 @@ export type Doodle = {
   /** Transform applied to the whole (unrotated) box. */
   transform?: string;
   opacity?: number;
+  /** Optional override coordinates on narrow (< 768px) mobile viewports. */
+  mobile?: { x: number; y: number };
+  /** Restrict visibility to desktop (>= 768px) or mobile (< 768px). */
+  visibility?: "desktop" | "mobile";
 };
 
-const SPRITES = "/landing/doodle-sprites.webp";
 const ROSE_EYE = "/landing/rose-eye.webp";
 
 export const doodles: Doodle[] = [
@@ -60,6 +63,19 @@ export const doodles: Doodle[] = [
     w: 672,
     h: 464,
     crop: { left: -0.03, top: -5.96, width: 100.06, height: 105.96 },
+    visibility: "desktop",
+  },
+  {
+    id: "dragon-mobile",
+    label: "Pencil dragon sketch",
+    src: "/landing/biochem-dragon.webp",
+    step: 5,
+    x: 695,
+    y: -90,
+    w: 280,
+    h: 168,
+    crop: { left: -35.37, top: -8.62, width: 136.05, height: 165.84 },
+    visibility: "mobile",
   },
   {
     id: "figures",
@@ -93,6 +109,7 @@ export const doodles: Doodle[] = [
     w: 189,
     h: 291,
     crop: { left: -330.16, top: -186.94, width: 429.89, height: 354.81 },
+    mobile: { x: 755, y: 895 },
   },
   {
     id: "eye",
@@ -105,6 +122,7 @@ export const doodles: Doodle[] = [
     h: 291,
     transform: "rotate(180deg) scale(1, -1)",
     crop: { left: 0.06, top: -127.32, width: 429.89, height: 354.81 },
+    mobile: { x: 455, y: -145 },
   },
   {
     id: "theo",
@@ -127,6 +145,7 @@ export const doodles: Doodle[] = [
     w: 147.13,
     h: 152.63,
     inner: { w: 113, h: 122, transform: "rotate(-19.42deg)" },
+    mobile: { x: 440, y: 270 },
   },
   {
     id: "heart-small",
@@ -138,23 +157,24 @@ export const doodles: Doodle[] = [
     w: 68.64,
     h: 70.07,
     inner: { w: 48.82, h: 52.72, transform: "rotate(30deg)" },
+    mobile: { x: 505, y: 345 },
   },
   {
     id: "crown",
     label: "",
-    src: SPRITES,
+    src: "/landing/crown.svg",
     step: 9,
     x: 272,
     y: 127,
     w: 83,
     h: 84,
     opacity: 0.8,
-    crop: { left: -214.49, top: 0, width: 886.96, height: 874.29 },
+    mobile: { x: 615, y: -15 },
   },
   {
     id: "firework",
     label: "",
-    src: SPRITES,
+    src: "/landing/firework.svg",
     step: 9,
     x: 355,
     y: 49,
@@ -162,24 +182,24 @@ export const doodles: Doodle[] = [
     h: 90.84,
     opacity: 0.7,
     inner: { w: 71.97, h: 63.35, transform: "rotate(-30deg) scale(-1, 1)" },
-    crop: { left: -217.25, top: -320.06, width: 545.67, height: 618.45 },
+    mobile: { x: 590, y: -95 },
   },
   {
     id: "star",
     label: "",
-    src: SPRITES,
+    src: "/landing/star.svg",
     step: 9,
     x: 1378,
     y: 713,
     w: 83,
     h: 84,
     opacity: 0.8,
-    crop: { left: -114.29, top: -699.41, width: 886.96, height: 874.29 },
+    mobile: { x: 905, y: 945 },
   },
   {
     id: "flower",
     label: "",
-    src: "/landing/flower.webp",
+    src: "/landing/flower.svg",
     step: 9,
     x: 411,
     y: 847,
@@ -187,7 +207,7 @@ export const doodles: Doodle[] = [
     h: 81.1,
     opacity: 0.7,
     inner: { w: 66, h: 72, transform: "rotate(-8.64deg)" },
-    crop: { left: -398.77, top: -36.36, width: 913.58, height: 560.23 },
+    mobile: { x: 485, y: 950 },
   },
   {
     id: "sparks",
@@ -202,7 +222,7 @@ export const doodles: Doodle[] = [
   {
     id: "arrow-left",
     label: "",
-    src: SPRITES,
+    src: "/landing/arrow-left.svg",
     step: 9,
     x: 408,
     y: 501,
@@ -210,7 +230,6 @@ export const doodles: Doodle[] = [
     h: 140.3,
     opacity: 0.7,
     inner: { w: 102.44, h: 95.98, transform: "rotate(45deg)" },
-    crop: { left: -145.87, top: -131.81, width: 718.65, height: 765.16 },
   },
 ];
 
@@ -218,7 +237,7 @@ export const doodles: Doodle[] = [
 export const arrowRight: Doodle = {
   id: "arrow-right",
   label: "",
-  src: SPRITES,
+  src: "/landing/arrow-right.svg",
   step: 9,
   x: 909.94,
   y: 539.03,
@@ -226,5 +245,4 @@ export const arrowRight: Doodle = {
   h: 107.25,
   opacity: 0.7,
   inner: { w: 112.25, h: 36.23, transform: "rotate(47.51deg) scale(-1, 1)" },
-  crop: { left: -551.31, top: -887.88, width: 655.86, height: 2027.08 },
 };

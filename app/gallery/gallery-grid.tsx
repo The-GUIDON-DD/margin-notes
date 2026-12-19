@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { DOODLES, type GalleryPage } from "./doodles";
+import { DOODLES, type Doodle, type GalleryPage } from "./doodles";
 import { NoteCard } from "./note-card";
 
 /**
@@ -11,7 +11,13 @@ import { NoteCard } from "./note-card";
  * <768px: the same cards flow into one or two columns in reading order,
  * keeping each card's shape.
  */
-export function GalleryGrid({ page }: { page: GalleryPage }) {
+export function GalleryGrid({
+  page,
+  onSelectDoodle,
+}: {
+  page: GalleryPage;
+  onSelectDoodle?: (doodle: Doodle) => void;
+}) {
   // Reading order (top-to-bottom, then left-to-right) for mobile and tabbing.
   const cards = [...page.cards].sort((a, b) => a.y - b.y || a.x - b.x);
 
@@ -36,7 +42,7 @@ export function GalleryGrid({ page }: { page: GalleryPage }) {
               } as CSSProperties
             }
           >
-            <NoteCard doodle={doodle} />
+            <NoteCard doodle={doodle} onSelect={onSelectDoodle} />
           </div>
         );
       })}

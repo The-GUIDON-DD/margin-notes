@@ -1,8 +1,11 @@
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
+import { INTRO_COPY } from "../gallery/editorial";
 import { arrowRight, type Doodle, doodles } from "./doodles";
 import {
+  breakLines,
   HandwritingDefs,
   HandwrittenParagraph,
   planHandwriting,
@@ -29,6 +32,20 @@ function useSmoothScroll() {
 }
 
 export function Landing() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash !== "#doodles") return;
+    const scrollToCollage = () => {
+      document.getElementById("doodles")?.scrollIntoView({
+        behavior: "instant",
+      });
+    };
+    scrollToCollage();
+    const raf = requestAnimationFrame(scrollToCollage);
+    return () => cancelAnimationFrame(raf);
+  }, [hash]);
+
   useSmoothScroll();
 
   return (
@@ -40,7 +57,7 @@ export function Landing() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Intro (Figma: intro pt.1, intro pt.2, TGD, scroll)                          */
+/* Intro (editorial copy, byline, scroll cue)                                 */
 /* -------------------------------------------------------------------------- */
 
 const introText: CSSProperties = {
@@ -48,20 +65,10 @@ const introText: CSSProperties = {
   lineHeight: u(56.45),
 };
 
-/** Intro copy, one entry per Figma text-path line. */
-const INTRO_PT1 = [
-  "somewhere between the formulas and the deadlines, there's always a little drawing. an eye, a",
-  "dragon, your seatmate mid-lecture. nobody asked for it, and it was never meant to be seen.",
-];
-const INTRO_PT2 = [
-  "notebooks get tossed or shoved into drawers, and the margins go with them. here are some we",
-  "found. take a look around, then add one of your own.",
-];
-
-/* One pen writes both paragraphs in order (speed: PEN_SPEED in handwriting.tsx). */
-const INTRO_PLAN = planHandwriting([INTRO_PT1, INTRO_PT2], {
-  startMs: 300,
-  pauseMs: 250,
+const INTRO_PARAGRAPHS = INTRO_COPY.paragraphs.map((p) => breakLines(p, 94));
+const INTRO_PLAN = planHandwriting(INTRO_PARAGRAPHS, {
+  startMs: 250,
+  pauseMs: 220,
 });
 
 const fadeInAfterWriting = (extraMs: number) =>
@@ -70,55 +77,44 @@ const fadeInAfterWriting = (extraMs: number) =>
 function Intro() {
   return (
     <section
-      className="flex flex-col items-center font-hand"
-      style={{ minHeight: u(952), paddingTop: u(263), paddingBottom: u(111) }}
+      className="flex flex-col items-center justify-center font-hand"
+      style={{
+        minHeight: `max(100svh, ${u(952)})`,
+        paddingTop: `max(48px, ${u(72)})`,
+        paddingBottom: `max(48px, ${u(72)})`,
+      }}
     >
       <div
-        className="flex flex-col"
-        style={{ width: `min(${u(805.33)}, 100% - 32px)` }}
+        className="mx-auto flex w-fit flex-col"
+        style={{ maxWidth: `min(${u(805.33)}, 100% - 32px)` }}
       >
-        <HandwritingDefs text={[...INTRO_PT1, ...INTRO_PT2].join("")} />
+        <HandwritingDefs text={INTRO_COPY.paragraphs.join("")} />
 
-        <p
-          className="handwritten"
-          style={{ ...introText, maxWidth: u(784.23) }}
-        >
+        <p className="handwritten" style={introText}>
           <HandwrittenParagraph plan={INTRO_PLAN.paragraphs[0]} />
         </p>
 
         <p
           className="handwritten"
-          style={{ ...introText, marginTop: u(41.18), marginLeft: u(2) }}
+          style={{ ...introText, marginTop: u(41.18) }}
         >
           <HandwrittenParagraph plan={INTRO_PLAN.paragraphs[1]} />
         </p>
 
         <p
-          className="ink-in relative self-end"
+          className="ink-in relative self-end pb-1.5"
           style={{
             ...fadeInAfterWriting(150),
             marginTop: u(22.11),
-            marginRight: u(2.62),
-            width: u(99.71),
-            height: u(45),
+            fontSize: u(42),
+            lineHeight: 1.1,
           }}
         >
-          <span
-            className="absolute inset-y-0 left-0 whitespace-nowrap text-right"
-            style={{ right: "5.73%", fontSize: u(42) }}
-          >
-            The Guidon
-          </span>
+          <span className="whitespace-nowrap">{INTRO_COPY.byline}</span>
           <img
             src="/landing/guidon-underline.svg"
             alt=""
-            className="absolute max-w-none"
-            style={{
-              left: u(2.76),
-              top: u(42.46),
-              width: u(97.95),
-              height: u(3.42),
-            }}
+            className="pointer-events-none absolute right-0 bottom-0 left-0 h-[3px] w-full max-w-none"
           />
         </p>
       </div>
@@ -127,8 +123,8 @@ function Intro() {
         href="#doodles"
         className="scroll-cue ink-in relative block"
         style={{
-          ...fadeInAfterWriting(650),
-          marginTop: u(155),
+          ...fadeInAfterWriting(550),
+          marginTop: `max(40px, ${u(72)})`,
           width: u(58),
           height: u(101),
         }}
@@ -163,14 +159,22 @@ function useReveal() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.location.hash === "#doodles") {
+      sessionStorage.setItem("mn-intro-seen", "1");
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Already on screen (e.g. reload mid-page): leave it fully drawn.
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.5) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.5) {
+      sessionStorage.setItem("mn-intro-seen", "1");
+      return;
+    }
 
     setState("pending");
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
+          sessionStorage.setItem("mn-intro-seen", "1");
           setState("shown");
           io.disconnect();
         }
@@ -196,18 +200,17 @@ function Collage() {
     <section
       id="doodles"
       aria-labelledby="landing-title"
-      className="relative overflow-hidden"
-      style={{ height: u(950) }}
+      className="relative flex items-center overflow-hidden"
     >
       <div
         ref={ref}
         data-reveal={state}
-        className="collage absolute top-0 left-1/2"
+        className="collage relative left-1/2 flex-none"
         style={{ width: u(1440), height: u(950), marginLeft: u(-720) }}
       >
         <GridPaper />
 
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-visible md:overflow-hidden">
           {/* Figma paints the title text-path beneath the doodles. */}
           <h1
             id="landing-title"
@@ -229,8 +232,9 @@ function Collage() {
             <DoodleImage key={d.id} doodle={d} tilt={i % 2 ? 2.5 : -2.5} />
           ))}
 
-          <a
-            href="/navigation"
+          <Link
+            to="/navigation"
+            onClick={() => sessionStorage.setItem("mn-intro-seen", "1")}
             data-step
             className="cta absolute block text-black"
             style={{
@@ -280,7 +284,7 @@ function Collage() {
                 }}
               />
             </span>
-          </a>
+          </Link>
 
           <DoodleImage doodle={arrowRight} tilt={-6} />
         </div>
@@ -305,16 +309,16 @@ function GridPaper() {
               left: u(left),
               top: u(-167.63),
               width: u(1109),
-              height: u(1188),
+              height: `max(100svh, ${u(1260)})`,
               backgroundImage:
                 "linear-gradient(to bottom, rgba(189,193,205,0) 0%, rgba(189,193,205,0.4) 50.402%)",
               maskImage: "url(/landing/grid.webp)",
               maskMode: "alpha",
-              maskRepeat: "no-repeat",
+              maskRepeat: "repeat-y",
               maskSize,
               maskPosition,
               WebkitMaskImage: "url(/landing/grid.webp)",
-              WebkitMaskRepeat: "no-repeat",
+              WebkitMaskRepeat: "repeat-y",
               WebkitMaskSize: maskSize,
               WebkitMaskPosition: maskPosition,
             }}
@@ -358,17 +362,27 @@ function DoodleImage({ doodle: d, tilt }: { doodle: Doodle; tilt: number }) {
     />
   );
 
+  const visibilityClass =
+    d.visibility === "desktop"
+      ? "hidden md:block"
+      : d.visibility === "mobile"
+        ? "md:hidden"
+        : "";
+
   return (
     <div
       data-step
-      className="doodle absolute"
-      style={{
-        ...stepDelay(d.step),
-        left: u(d.x),
-        top: u(d.y),
-        width: u(d.w),
-        height: u(d.h),
-      }}
+      className={`doodle absolute ${visibilityClass}`.trim()}
+      style={
+        {
+          ...stepDelay(d.step),
+          "--dx": d.x,
+          "--dy": d.y,
+          ...(d.mobile ? { "--mx": d.mobile.x, "--my": d.mobile.y } : {}),
+          width: u(d.w),
+          height: u(d.h),
+        } as CSSProperties
+      }
     >
       <div className="doodle-hover absolute inset-0" style={hoverStyle}>
         {d.inner ? (
