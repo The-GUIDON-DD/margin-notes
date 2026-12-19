@@ -1,5 +1,6 @@
 import { CategoryBubble } from "../gallery/CategoryBubble";
 import { type CategoryGroup, categoryGroups } from "../gallery/categories";
+import { ENDING_COPY } from "../gallery/editorial";
 
 export function meta() {
   return [
@@ -16,36 +17,93 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Sizes are fluid and tuned against the 1440px wireframe: the two groups
-          sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
-          scales with `em`. Stacked (< lg), the text scales with the phone width. */}
-      <main className="mx-auto flex w-full flex-col items-center gap-y-[2.2em] px-4 pt-[clamp(2.5rem,6vw,6rem)] pb-14 text-[clamp(1.5rem,5.4vw,2rem)] sm:px-8 lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:px-0 lg:text-[min(2.5vw,2.75rem)]">
-        {categoryGroups.map((group, g) => (
-          <section
-            key={group.group}
-            aria-labelledby={`group-${group.group}`}
-            className="flex flex-col items-center"
-          >
-            <GroupHeading group={group} accent={g === 0 ? "dashes" : "burst"} />
-            <ul className="mt-[1.4em] flex w-fit max-w-full flex-col items-start gap-y-[0.55em]">
-              {pairs(group.items).map((row) => (
-                <li
-                  key={row[0].slug}
-                  className="flex flex-wrap items-center gap-x-[0.6em] gap-y-[0.55em]"
-                >
-                  {row.map((item) => (
-                    <CategoryBubble
-                      key={item.slug}
-                      to={`/${group.group}/${item.slug}`}
-                      label={item.label}
-                      index={index++}
-                    />
+      <main className="mx-auto w-full px-4 sm:px-8">
+        {/* Initial screen: "by Doodle" & "by Subject" navigation + Scroll cue */}
+        <div className="flex min-h-[calc(100svh-5.5rem)] flex-col items-center justify-between pb-8">
+          {/* Sizes are fluid and tuned against the 1440px wireframe: the two groups
+              sit at the edges of a ~73vw band, bubble text ~2.5vw. Everything inside
+              scales with `em`. Stacked (< lg), the text scales with the phone width. */}
+          <div className="mx-auto flex w-full flex-col items-center gap-y-[2.2em] pt-[clamp(2.25rem,5.5vw,5.5rem)] pb-10 text-[clamp(1.5rem,5.4vw,2rem)] lg:w-[73vw] lg:max-w-[1400px] lg:flex-row lg:items-start lg:justify-between lg:text-[min(2.5vw,2.75rem)]">
+            {categoryGroups.map((group, g) => (
+              <section
+                key={group.group}
+                aria-labelledby={`group-${group.group}`}
+                className="flex flex-col items-center"
+              >
+                <GroupHeading
+                  group={group}
+                  accent={g === 0 ? "dashes" : "burst"}
+                />
+                <ul className="mt-[1.4em] flex w-fit max-w-full flex-col items-start gap-y-[0.55em]">
+                  {pairs(group.items).map((row) => (
+                    <li
+                      key={row[0].slug}
+                      className="flex flex-wrap items-center gap-x-[0.6em] gap-y-[0.55em]"
+                    >
+                      {row.map((item) => (
+                        <CategoryBubble
+                          key={item.slug}
+                          to={`/${group.group}/${item.slug}`}
+                          label={item.label}
+                          index={index++}
+                        />
+                      ))}
+                    </li>
                   ))}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+
+          <a
+            href="#ending"
+            className="scroll-cue flex flex-col items-center gap-2.5 pt-4 font-hand text-3xl leading-none text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-4 sm:text-4xl"
+          >
+            <img
+              src="/landing/scroll-arrow.svg"
+              alt=""
+              className="scroll-arrow h-10 w-5 max-w-none"
+            />
+            <span>Scroll</span>
+          </a>
+        </div>
+
+        {/* Ending section: "Part of a bigger picture" */}
+        <section
+          id="ending"
+          aria-labelledby="editorial-ending-title"
+          className="mx-auto flex min-h-[75svh] max-w-2xl flex-col items-center justify-center py-16 sm:py-24"
+        >
+          <div className="flex w-full flex-col items-center text-center">
+            <h2
+              id="editorial-ending-title"
+              className="font-display text-3xl leading-tight sm:text-5xl"
+            >
+              {ENDING_COPY.title}
+            </h2>
+            <svg
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="mt-2 h-2 w-48 overflow-visible text-ink/75 sm:w-64"
+            >
+              <path
+                d="M1 6C45 3.5 115 6.5 199 4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+          </div>
+
+          <div className="mt-8 space-y-5 font-sans text-base leading-[1.8] text-ink/90 sm:text-lg">
+            {ENDING_COPY.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
       </main>
       <footer className="pb-10 text-center font-hand text-2xl text-ink md:text-3xl">
         <span className="mr-[0.15em] font-sans text-[0.55em]">©</span>2026 The

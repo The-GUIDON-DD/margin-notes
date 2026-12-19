@@ -108,13 +108,22 @@ export function ArtistModal({
       aria-labelledby={titleId}
       onClose={handleClose}
       {...({ closedby: "any" } as Record<string, string>)}
-      className="artist-modal m-auto max-h-[90dvh] w-[min(960px,calc(100vw-24px))] overflow-hidden rounded-2xl border-2 border-ink bg-paper p-0 text-ink shadow-[0_18px_48px_rgb(39_38_38/0.22)]"
+      className="artist-modal m-auto max-h-[90dvh] w-[min(960px,calc(100vw-24px))] overflow-visible border-0 bg-transparent p-0 text-ink"
     >
       {doodle && activeDrawing && (
-        <div className="artist-modal__surface flex max-h-[90dvh] flex-col">
-          {/* Header bar */}
-          <div className="flex items-center justify-between gap-4 border-b-2 border-ink/15 px-5 py-4 sm:px-8 sm:py-5">
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+        <div className="notebook-drop max-h-[90dvh]">
+          <div className="notebook-sheet flex max-h-[90dvh] flex-col pt-3 pb-3">
+            {/* Accessible close control for screen-reader & keyboard users without cluttering the torn page */}
+            <button
+              type="button"
+              onClick={handleClose}
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:rounded-full focus:border-2 focus:border-ink focus:bg-[#fdf2c0] focus:px-4 focus:py-1.5 focus:font-sans focus:text-sm focus:font-semibold"
+            >
+              Close artist story
+            </button>
+
+            {/* Header bar */}
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-ink/15 pr-5 pl-14 pt-4 pb-3.5 sm:pr-8 sm:pl-20 sm:pt-5 sm:pb-4">
               <h1
                 id={titleId}
                 className="font-display text-3xl leading-none sm:text-4xl"
@@ -122,140 +131,124 @@ export function ArtistModal({
                 {displayName}
               </h1>
               {profile?.affiliation && (
-                <span className="inline-flex items-center rounded-full border-2 border-ink bg-[#fdf2c0] px-3.5 py-1 font-sans text-sm font-semibold tracking-wide leading-none sm:text-base">
+                <span className="inline-flex items-center rounded-full border-2 border-ink bg-[#fdf2c0] px-3.5 py-1 font-sans text-sm leading-none font-semibold tracking-wide sm:text-base">
                   {profile.affiliation}
                 </span>
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleClose}
-              aria-label="Close artist story"
-              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-white text-ink transition-colors hover:bg-[#fdf2c0] focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
-            >
-              <svg
-                viewBox="0 0 20 20"
-                className="size-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
+            {/* Scrollable notebook page body */}
+            <div className="grid gap-6 overflow-y-auto pr-5 pl-14 py-5 sm:pr-8 sm:pl-20 sm:py-6 md:grid-cols-[1.05fr_1fr] md:gap-8">
+              {/* Artist story */}
+              <section
+                aria-label="Artist story"
+                className="flex flex-col gap-4"
               >
-                <path d="M5 5l10 10M15 5L5 15" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Scrollable modal body */}
-          <div className="grid gap-6 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6 md:grid-cols-[1.05fr_1fr] md:gap-8">
-            {/* Artist story */}
-            <section aria-label="Artist story" className="flex flex-col gap-4">
-              <div>
-                <h2 className="inline-block font-display text-2xl leading-none sm:text-[1.65rem]">
-                  Behind the margins
-                </h2>
-                <svg
-                  viewBox="0 0 120 8"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="mt-1 h-1.5 w-36 overflow-visible text-ink/70"
-                >
-                  <path
-                    d="M1 5C28 3 62 5 119 3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-              </div>
-
-              <div className="space-y-3.5 font-sans text-[15px] leading-[1.7] text-ink/90">
-                {profile ? (
-                  profile.story.map((paragraph) => (
-                    <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                  ))
-                ) : (
-                  <p>No artist story is available for this sketch yet.</p>
-                )}
-              </div>
-            </section>
-
-            {/* Artist's gallery of drawings */}
-            <section
-              aria-label="Gallery of drawings"
-              className="flex flex-col gap-3.5"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <h2 className="font-display text-2xl leading-none sm:text-[1.65rem]">
-                  Margin drawings
-                </h2>
-                <span className="font-hand text-lg text-ink/75">
-                  {artistDoodles.length}{" "}
-                  {artistDoodles.length === 1 ? "sketch" : "sketches"}
-                </span>
-              </div>
-
-              {/* Active drawing showcase */}
-              <div className="flex flex-col items-center rounded-xl border-[1.5px] border-ink/20 bg-white/80 p-3 shadow-xs">
-                <div
-                  className="relative max-h-[38dvh] w-full overflow-hidden rounded-lg border border-ink/15 bg-paper"
-                  style={{
-                    aspectRatio: String(activeDrawing.aspect),
-                    maxWidth: `calc(38dvh * ${activeDrawing.aspect})`,
-                  }}
-                >
-                  <DoodlePhoto doodle={activeDrawing} loading="eager" />
+                <div>
+                  <h2 className="inline-block font-display text-2xl leading-none sm:text-[1.65rem]">
+                    Behind the margins
+                  </h2>
+                  <svg
+                    viewBox="0 0 120 8"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="mt-1 h-1.5 w-36 overflow-visible text-ink/70"
+                  >
+                    <path
+                      d="M1 5C28 3 62 5 119 3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
                 </div>
-                <p className="mt-2.5 text-center font-hand text-xl leading-tight text-ink">
-                  in {activeDrawing.subject}{" "}
-                  <span className="text-ink/60">
-                    · {CATEGORIES[activeDrawing.category]}
-                  </span>
-                </p>
-              </div>
 
-              {/* Thumbnail switcher when the artist has multiple drawings */}
-              {artistDoodles.length > 1 && (
-                <ul
-                  aria-label={`All drawings by ${displayName}`}
-                  className="grid grid-cols-3 gap-2.5 sm:grid-cols-4"
-                >
-                  {artistDoodles.map((item) => {
-                    const isSelected = item.id === activeDrawing.id;
-                    return (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() => setSelected(item)}
-                          aria-pressed={isSelected}
-                          aria-label={`${item.subject} (${CATEGORIES[item.category]})`}
-                          className={`group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border-[1.5px] p-1.5 transition-all focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 ${
-                            isSelected
-                              ? "border-ink bg-[#fdf2c0] shadow-xs"
-                              : "border-ink/20 bg-white/80 hover:border-ink/60"
-                          }`}
-                        >
-                          <div
-                            className="relative overflow-hidden rounded"
-                            style={{
-                              aspectRatio: String(item.aspect),
-                              width: item.aspect >= 1 ? "100%" : "auto",
-                              height: item.aspect >= 1 ? "auto" : "100%",
-                            }}
+                <div className="space-y-3.5 font-sans text-[15px] leading-[1.7] text-ink/90">
+                  {profile ? (
+                    profile.story.map((paragraph) => (
+                      <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                    ))
+                  ) : (
+                    <p>No artist story is available for this sketch yet.</p>
+                  )}
+                </div>
+              </section>
+
+              {/* Artist's gallery of drawings */}
+              <section
+                aria-label="Gallery of drawings"
+                className="flex flex-col gap-3.5"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <h2 className="font-display text-2xl leading-none sm:text-[1.65rem]">
+                    Margin drawings
+                  </h2>
+                  <span className="font-hand text-lg text-ink/75">
+                    {artistDoodles.length}{" "}
+                    {artistDoodles.length === 1 ? "sketch" : "sketches"}
+                  </span>
+                </div>
+
+                {/* Active drawing showcase */}
+                <div className="flex flex-col items-center rounded-xl border-[1.5px] border-ink/20 bg-white/85 p-3 shadow-xs">
+                  <div
+                    className="relative max-h-[38dvh] w-full overflow-hidden rounded-lg border border-ink/15 bg-paper"
+                    style={{
+                      aspectRatio: String(activeDrawing.aspect),
+                      maxWidth: `calc(38dvh * ${activeDrawing.aspect})`,
+                    }}
+                  >
+                    <DoodlePhoto doodle={activeDrawing} loading="eager" />
+                  </div>
+                  <p className="mt-2.5 text-center font-hand text-xl leading-tight text-ink">
+                    in {activeDrawing.subject}{" "}
+                    <span className="text-ink/60">
+                      · {CATEGORIES[activeDrawing.category]}
+                    </span>
+                  </p>
+                </div>
+
+                {/* Thumbnail switcher when the artist has multiple drawings */}
+                {artistDoodles.length > 1 && (
+                  <ul
+                    aria-label={`All drawings by ${displayName}`}
+                    className="grid grid-cols-3 gap-2.5 sm:grid-cols-4"
+                  >
+                    {artistDoodles.map((item) => {
+                      const isSelected = item.id === activeDrawing.id;
+                      return (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            onClick={() => setSelected(item)}
+                            aria-pressed={isSelected}
+                            aria-label={`${item.subject} (${CATEGORIES[item.category]})`}
+                            className={`group relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border-[1.5px] p-1.5 transition-all focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2 ${
+                              isSelected
+                                ? "border-ink bg-[#fdf2c0] shadow-xs"
+                                : "border-ink/20 bg-white/85 hover:border-ink/60"
+                            }`}
                           >
-                            <DoodlePhoto doodle={item} />
-                          </div>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
+                            <div
+                              className="relative overflow-hidden rounded"
+                              style={{
+                                aspectRatio: String(item.aspect),
+                                width: item.aspect >= 1 ? "100%" : "auto",
+                                height: item.aspect >= 1 ? "auto" : "100%",
+                              }}
+                            >
+                              <DoodlePhoto doodle={item} />
+                            </div>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            </div>
           </div>
         </div>
       )}

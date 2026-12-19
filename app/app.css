@@ -512,7 +512,7 @@ body {
   }
 }
 
-/* Artist blurb modal -------------------------------------------------------- */
+/* Artist blurb modal (torn notebook page) ----------------------------------- */
 
 dialog.artist-modal:modal {
   overscroll-behavior: contain;
@@ -525,9 +525,81 @@ dialog.artist-modal::backdrop {
   backdrop-filter: blur(3px);
 }
 
-.artist-modal__surface {
+.notebook-drop {
+  filter: drop-shadow(0 20px 38px rgb(39 38 38 / 0.3))
+    drop-shadow(0 3px 8px rgb(39 38 38 / 0.14));
+}
+
+.notebook-sheet {
+  position: relative;
+  background-color: var(--color-paper);
   background-image:
-    linear-gradient(to right, rgb(189 193 205 / 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(189 193 205 / 0.22) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 48px,
+      rgb(225 112 112 / 0.42) 48px,
+      rgb(225 112 112 / 0.42) 49.5px,
+      transparent 49.5px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgb(165 177 194 / 0.28) 31px,
+      rgb(165 177 194 / 0.28) 32px
+    );
+  -webkit-mask-image:
+    linear-gradient(black, black),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 12V7L8 5L14 9L23 3L31 7L39 2L48 8L57 4L66 9L75 3L83 8L92 5L101 9L110 4L120 7V12Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0V5L9 8L18 3L27 9L36 4L45 8L54 2L63 7L72 4L81 9L90 3L99 8L109 4L120 6V0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'%3E%3Cpath fill='black' d='M28 0H4L7 6L3 12L11 13A6 6 0 1 0 11 19L4 20L7 26L3 32H28Z'/%3E%3C/svg%3E");
+  mask-image:
+    linear-gradient(black, black),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 12V7L8 5L14 9L23 3L31 7L39 2L48 8L57 4L66 9L75 3L83 8L92 5L101 9L110 4L120 7V12Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0V5L9 8L18 3L27 9L36 4L45 8L54 2L63 7L72 4L81 9L90 3L99 8L109 4L120 6V0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'%3E%3Cpath fill='black' d='M28 0H4L7 6L3 12L11 13A6 6 0 1 0 11 19L4 20L7 26L3 32H28Z'/%3E%3C/svg%3E");
+  -webkit-mask-position:
+    28px 12px,
+    28px 0,
+    28px 100%,
+    0 0;
+  mask-position:
+    28px 12px,
+    28px 0,
+    28px 100%,
+    0 0;
+  -webkit-mask-size:
+    calc(100% - 28px) calc(100% - 24px),
+    120px 12px,
+    120px 12px,
+    28px 32px;
+  mask-size:
+    calc(100% - 28px) calc(100% - 24px),
+    120px 12px,
+    120px 12px,
+    28px 32px;
+  -webkit-mask-repeat: no-repeat, repeat-x, repeat-x, repeat-y;
+  mask-repeat: no-repeat, repeat-x, repeat-x, repeat-y;
+}
+
+@media (min-width: 640px) {
+  .notebook-sheet {
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 62px,
+        rgb(225 112 112 / 0.42) 62px,
+        rgb(225 112 112 / 0.42) 63.5px,
+        transparent 63.5px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgb(165 177 194 / 0.28) 31px,
+        rgb(165 177 194 / 0.28) 32px
+      );
+  }
 }
