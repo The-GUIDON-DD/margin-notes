@@ -138,7 +138,7 @@ export default function Navigation() {
             </svg>
           </div>
 
-          <div className="mt-8 w-full space-y-6 font-hand text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.35] text-ink">
+          <div className="mt-8 w-fit max-w-full space-y-6 font-hand text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.35] text-ink">
             {ENDING_PLAN.paragraphs.map((plan, idx) => (
               <p
                 key={ENDING_COPY.paragraphs[idx]?.slice(0, 32) ?? idx}

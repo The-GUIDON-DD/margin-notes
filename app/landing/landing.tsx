@@ -85,8 +85,8 @@ function Intro() {
       }}
     >
       <div
-        className="flex flex-col"
-        style={{ width: `min(${u(860)}, 100% - 32px)` }}
+        className="mx-auto flex w-fit flex-col"
+        style={{ maxWidth: `min(${u(860)}, 100% - 32px)` }}
       >
         <HandwritingDefs text={INTRO_COPY.paragraphs.join("")} />
 
