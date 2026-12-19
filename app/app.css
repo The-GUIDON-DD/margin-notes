@@ -154,6 +154,18 @@ body {
   min-height: max(100svh, calc(var(--u) * 950));
 }
 
+@media (min-width: 768px) and (max-width: 1439px) {
+  #doodles {
+    --u: calc(100vw / 1440);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  #doodles {
+    min-height: calc(var(--u) * 950);
+  }
+}
+
 @media (max-width: 767px) {
   #doodles {
     --u: clamp(0.68px, calc(100vw / 540), 0.85px);
